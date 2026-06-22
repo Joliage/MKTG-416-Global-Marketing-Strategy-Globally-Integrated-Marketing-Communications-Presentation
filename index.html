@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Globally Integrated Marketing Communications — MKTG 416 · Group 5</title>
+<style>
+  :root{
+    --bg:#1a1611;
+    --panel:rgba(249,224,118,.045);
+    --panel2:rgba(249,224,118,.085);
+    --panel3:rgba(249,224,118,.13);
+    --line:rgba(249,224,118,.20);
+    --line-soft:rgba(251,246,233,.10);
+    --cream:#FBF6E9;
+    --muted:#cdbf9e;
+    --soft:#94855f;
+    --macaroon:#F9E076;
+    --gold:#EBC84F;
+    --amber:#D99A4E;
+    --ink:#1a1611;
+    --china:#F9E076;
+    --france:#82B6D4;
+    --ok:#9AD7A8;
+    --no:#E8956F;
+    --shadow:0 26px 60px rgba(0,0,0,.45);
+    --radius:12px;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,"Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    color:var(--cream);
+    font-family:var(--sans);
+    background:
+      radial-gradient(1200px 620px at 10% -8%, rgba(249,224,118,.11), transparent 55%),
+      radial-gradient(900px 520px at 102% -2%, rgba(217,154,78,.08), transparent 52%),
+      linear-gradient(162deg,#1a1611 0%,#221a12 55%,#15110c 100%);
+    overflow:hidden;
+  }
+  button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;}
+  input,select,textarea{font:inherit;}
+
+  /* ---------- Deck shell ---------- */
+  .deck{height:100vh;display:grid;grid-template-rows:1fr auto;}
+  .slides{position:relative;min-height:0;}
+  .slide{
+    position:absolute;inset:0;
+    padding:clamp(22px,3.6vw,54px) clamp(22px,4.4vw,72px);
+    display:grid;grid-template-rows:auto 1fr;gap:clamp(14px,2vw,26px);
+    opacity:0;pointer-events:none;
+    transform:translateX(28px);
+    transition:opacity .32s ease,transform .32s ease;
+    overflow:auto;
+  }
+  .slide.active{opacity:1;pointer-events:auto;transform:none;}
+  .slide::-webkit-scrollbar{width:9px;height:9px;}
+  .slide::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px;}
+
+  /* ---------- Slide head ---------- */
+  .shead{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:24px;border-bottom:1px solid var(--line);padding-bottom:14px;
+  }
+  .shead-l{min-width:0;}
+  .kicker{
+    margin:0 0 10px;color:var(--macaroon);font-family:var(--mono);
+    font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+  }
+  .kicker .dotk{width:7px;height:7px;border-radius:50%;background:var(--macaroon);box-shadow:0 0 12px var(--macaroon);}
+  h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.04;}
+  h1{font-size:clamp(40px,6.6vw,84px);}
+  h2{font-size:clamp(27px,3.9vw,52px);}
+  h3{font-size:clamp(18px,1.9vw,25px);}
+  h4{font-size:clamp(15px,1.4vw,18px);}
+  p{margin:0;color:var(--muted);font-size:clamp(14.5px,1.25vw,18px);line-height:1.5;}
+  .sno{color:var(--soft);font-family:var(--mono);font-weight:700;font-size:13px;white-space:nowrap;}
+  .em{color:var(--cream);font-style:italic;font-family:var(--serif);}
+  .hot{color:var(--macaroon);font-weight:600;}
+  strong{color:var(--cream);font-weight:650;}
+
+  /* ---------- Content layouts ---------- */
+  .content{min-height:0;display:grid;gap:clamp(12px,1.5vw,18px);align-content:start;}
+  .vcenter{align-content:center;}
+  .cols-2{grid-template-columns:1fr 1fr;}
+  .cols-3{grid-template-columns:repeat(3,1fr);}
+  .cols-4{grid-template-columns:repeat(4,1fr);}
+  .split{grid-template-columns:1.15fr .85fr;}
+  .split-r{grid-template-columns:.85fr 1.15fr;}
+  .stretch{align-items:stretch;}
+  .gcol{display:grid;gap:clamp(12px,1.5vw,16px);align-content:start;}
+
+  /* ---------- Panels ---------- */
+  .panel{
+    border:1px solid var(--line);background:var(--panel);
+    border-radius:var(--radius);padding:clamp(15px,1.8vw,24px);min-width:0;
+  }
+  .panel.solid{background:var(--panel2);}
+  .panel h3{margin-bottom:9px;color:var(--cream);}
+  .panel h4{margin-bottom:7px;color:var(--macaroon);font-family:var(--sans);font-weight:700;
+    text-transform:uppercase;letter-spacing:.08em;font-size:12px;}
+  .panel p+p{margin-top:9px;}
+  .ac-gold{border-color:rgba(249,224,118,.5);box-shadow:inset 0 0 0 1px rgba(249,224,118,.06);}
+  .ac-amber{border-color:rgba(217,154,78,.5);}
+  .ac-blue{border-color:rgba(130,182,212,.5);}
+  .lift{box-shadow:var(--shadow);}
+
+  /* ---------- Pills / chips / tags ---------- */
+  .pillrow{display:flex;flex-wrap:wrap;gap:9px;}
+  .pill{
+    border:1px solid var(--line);background:var(--panel2);border-radius:999px;
+    padding:7px 13px;color:var(--cream);font-size:13.5px;font-weight:600;
+  }
+  .pill.k{color:var(--macaroon);}
+  .tag{
+    display:inline-flex;align-items:center;gap:7px;border:1px solid var(--macaroon);
+    color:var(--macaroon);border-radius:999px;padding:5px 12px;font-family:var(--mono);
+    font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .tag.fill{background:var(--macaroon);color:var(--ink);}
+
+  /* ---------- Lists ---------- */
+  ul.clean{margin:0;padding:0;list-style:none;display:grid;gap:9px;}
+  ul.clean li{position:relative;padding-left:22px;color:var(--muted);font-size:clamp(14px,1.2vw,17px);line-height:1.45;}
+  ul.clean li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;
+    background:var(--macaroon);transform:rotate(45deg);}
+  ul.clean li b{color:var(--cream);}
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px;}
+  ol.steps li{position:relative;padding-left:42px;color:var(--muted);font-size:clamp(14px,1.2vw,17px);line-height:1.45;counter-increment:s;}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:-2px;
+    font-family:var(--mono);font-weight:700;color:var(--ink);background:var(--macaroon);
+    width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:13px;}
+  ol.steps li b{color:var(--cream);}
+
+  /* ---------- Stats ---------- */
+  .stat{display:flex;flex-direction:column;gap:4px;}
+  .bignum{font-family:var(--serif);font-size:clamp(34px,4.6vw,60px);line-height:.95;color:var(--macaroon);}
+  .stat-l{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+
+  /* ---------- Table grid (textbook tables) ---------- */
+  .tbl{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .tbl .tr{display:grid;border-top:1px solid var(--line-soft);}
+  .tbl .tr:first-child{border-top:none;}
+  .tbl .th,.tbl .td{padding:10px 14px;font-size:14px;min-width:0;}
+  .tbl .th{background:var(--panel3);color:var(--cream);font-weight:700;font-size:12.5px;
+    text-transform:uppercase;letter-spacing:.05em;}
+  .tbl .td{color:var(--muted);border-left:1px solid var(--line-soft);}
+  .tbl .td:first-child{border-left:none;color:var(--cream);font-weight:600;}
+  .t2{grid-template-columns:1fr 1.4fr;}
+  .t3{grid-template-columns:1fr 1fr 1fr;}
+  .t3b{grid-template-columns:.7fr 1fr 1fr;}
+
+  /* ---------- Lead text ---------- */
+  .lead{font-size:clamp(17px,1.7vw,23px);line-height:1.5;color:var(--cream);font-family:var(--serif);max-width:62ch;}
+  .lead .hot{font-family:var(--serif);}
+  .sub{font-size:clamp(15px,1.4vw,19px);color:var(--muted);max-width:64ch;line-height:1.5;}
+
+  /* ---------- Title slide ---------- */
+  .title-wrap{display:grid;align-content:center;gap:clamp(16px,2.2vw,26px);height:100%;}
+  .title-eyebrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+  .title-rule{height:1px;flex:1;min-width:60px;background:linear-gradient(90deg,var(--macaroon),transparent);}
+  .glass-icon{font-size:clamp(30px,4vw,46px);}
+  .title-main{font-size:clamp(46px,8.3vw,118px);line-height:.92;letter-spacing:-.02em;}
+  .title-main .l2{color:var(--macaroon);}
+  .meta-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+
+  /* ---------- Divider slides ---------- */
+  .divider{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;height:100%;}
+  .divider .lo-big{font-family:var(--serif);font-size:clamp(90px,17vw,230px);line-height:.8;
+    color:transparent;-webkit-text-stroke:2px var(--macaroon);text-stroke:2px var(--macaroon);opacity:.85;}
+  .divider .lo-q{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--macaroon);margin-bottom:14px;}
+  .divider h2{font-size:clamp(34px,5.4vw,72px);max-width:18ch;}
+  .divider .ddesc{margin-top:18px;max-width:52ch;}
+
+  /* ---------- Interactive tool styling ---------- */
+  .tool{border:1px solid var(--line);background:linear-gradient(180deg,rgba(249,224,118,.07),rgba(249,224,118,.025));
+    border-radius:var(--radius);padding:clamp(14px,1.7vw,22px);box-shadow:var(--shadow);min-width:0;}
+  .tool-strip{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
+  .tool-strip h3{color:var(--cream);}
+  .tool-hint{font-size:12.5px;color:var(--soft);font-family:var(--mono);}
+  .field{display:grid;gap:6px;}
+  .field label,.flabel{font-size:12px;color:var(--macaroon);text-transform:uppercase;letter-spacing:.07em;font-weight:700;}
+  .inp,.sel,.ta{
+    width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:9px;
+    padding:10px 12px;color:var(--cream);font-size:15px;outline:none;transition:border-color .18s,box-shadow .18s;
+  }
+  .ta{resize:vertical;min-height:64px;line-height:1.4;}
+  .inp:focus,.sel:focus,.ta:focus{border-color:var(--macaroon);box-shadow:0 0 0 3px rgba(249,224,118,.16);}
+  .sel{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--macaroon) 50%),linear-gradient(135deg,var(--macaroon) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 18px,calc(100% - 13px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px;}
+  option{color:#111;}
+  .btn{
+    border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:9px 15px;
+    color:var(--cream);font-weight:600;font-size:14px;transition:all .16s;
+  }
+  .btn:hover{border-color:var(--macaroon);color:var(--macaroon);}
+  .btn.primary{background:var(--macaroon);color:var(--ink);border-color:var(--macaroon);font-weight:700;}
+  .btn.primary:hover{background:var(--gold);color:var(--ink);}
+  .btn.active{background:var(--macaroon);color:var(--ink);border-color:var(--macaroon);font-weight:700;}
+  .btn-row{display:flex;gap:9px;flex-wrap:wrap;}
+  .chip{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:999px;padding:8px 14px;
+    color:var(--muted);font-size:13.5px;font-weight:600;transition:all .15s;}
+  .chip:hover{border-color:var(--macaroon);color:var(--cream);}
+  .chip.active{background:var(--macaroon);color:var(--ink);border-color:var(--macaroon);}
+  .chip.sm{padding:6px 11px;font-size:12.5px;}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .seg button{padding:8px 14px;font-size:13px;font-weight:600;color:var(--muted);border-right:1px solid var(--line);}
+  .seg button:last-child{border-right:none;}
+  .seg button.active{background:var(--macaroon);color:var(--ink);}
+
+  .out{border:1px dashed var(--line);background:rgba(0,0,0,.25);border-radius:10px;padding:14px 16px;min-height:54px;}
+  .out.ok{border-color:var(--ok);border-style:solid;background:rgba(154,215,168,.07);}
+  .out.no{border-color:var(--no);border-style:solid;background:rgba(232,149,111,.07);}
+  .out h4{color:var(--macaroon);}
+  .verdict{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;
+    font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;}
+  .verdict.ok{color:var(--ok);}
+  .verdict.no{color:var(--no);}
+
+  /* bar viz */
+  .bars{display:grid;gap:9px;}
+  .bar{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;}
+  .bar .bl{font-size:12.5px;color:var(--muted);text-align:right;}
+  .bar .bt{height:16px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden;}
+  .bar .bf{height:100%;width:0;border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1);}
+  .bar .bv{font-family:var(--mono);font-size:12.5px;color:var(--cream);text-align:right;}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);align-items:center;}
+  .legend span{display:inline-flex;align-items:center;gap:7px;}
+  .swatch{width:13px;height:13px;border-radius:3px;}
+
+  /* range slider */
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;
+    background:linear-gradient(90deg,var(--macaroon),var(--amber));outline:none;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:var(--cream);border:3px solid var(--macaroon);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--cream);
+    border:3px solid var(--macaroon);cursor:pointer;}
+
+  /* flashcard */
+  .fc{perspective:1400px;}
+  .fc-inner{position:relative;width:100%;min-height:230px;transition:transform .55s;transform-style:preserve-3d;}
+  .fc.flip .fc-inner{transform:rotateY(180deg);}
+  .fc-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:14px;
+    padding:26px;display:grid;place-content:center;text-align:center;gap:12px;}
+  .fc-front{background:var(--panel2);}
+  .fc-back{background:linear-gradient(160deg,rgba(249,224,118,.14),rgba(217,154,78,.07));transform:rotateY(180deg);}
+  .fc-term{font-family:var(--serif);font-size:clamp(24px,3vw,38px);color:var(--macaroon);}
+  .fc-def{font-size:clamp(15px,1.4vw,18px);color:var(--cream);line-height:1.5;max-width:46ch;margin:0 auto;}
+  .fc-hint{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);}
+
+  /* communication flow */
+  .flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;}
+  .node{flex:1;min-width:84px;border:1px solid var(--line);border-radius:9px;padding:10px 8px;text-align:center;
+    background:var(--panel);transition:all .25s;}
+  .node.lit{border-color:var(--macaroon);background:var(--panel3);box-shadow:0 0 18px rgba(249,224,118,.18);}
+  .node .nt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--macaroon);font-weight:700;}
+  .node .nd{font-size:11px;color:var(--soft);margin-top:3px;}
+  .arrow{align-self:center;color:var(--soft);font-size:18px;}
+
+  .msgbox{font-family:var(--mono);font-size:15px;letter-spacing:.02em;line-height:1.6;
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:12px 14px;min-height:48px;color:var(--cream);word-break:break-word;}
+
+  .note{font-size:12.5px;color:var(--soft);line-height:1.45;}
+  .quotebar{border-left:3px solid var(--macaroon);padding:6px 0 6px 16px;font-family:var(--serif);
+    font-style:italic;color:var(--cream);font-size:clamp(16px,1.6vw,21px);line-height:1.4;}
+  .src{font-size:11.5px;color:var(--soft);font-family:var(--mono);}
+
+  canvas{display:block;width:100%;}
+
+  /* ---------- Footer controls ---------- */
+  .controls{display:flex;align-items:center;gap:14px;padding:11px clamp(18px,3vw,34px);
+    border-top:1px solid var(--line);background:rgba(0,0,0,.22);backdrop-filter:blur(6px);}
+  .nav-btn{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);
+    display:grid;place-items:center;font-size:18px;color:var(--cream);transition:all .15s;}
+  .nav-btn:hover{border-color:var(--macaroon);color:var(--macaroon);}
+  .ctrl-mid{flex:1;display:grid;gap:7px;}
+  .progress{height:5px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--macaroon),var(--amber));transition:width .32s;}
+  .ctrl-row{display:flex;justify-content:space-between;align-items:center;}
+  .counter{font-family:var(--mono);font-size:12.5px;color:var(--muted);}
+  .menu-btn{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--macaroon);
+    border:1px solid var(--line);border-radius:8px;padding:6px 12px;transition:all .15s;}
+  .menu-btn:hover{background:var(--macaroon);color:var(--ink);}
+  .hint{font-family:var(--mono);font-size:11px;color:var(--soft);}
+
+  /* menu overlay */
+  .overlay{position:fixed;inset:0;background:rgba(12,9,6,.82);backdrop-filter:blur(8px);z-index:50;
+    display:none;padding:clamp(28px,6vw,80px);overflow:auto;}
+  .overlay.show{display:block;}
+  .ov-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;border-bottom:1px solid var(--line);padding-bottom:16px;}
+  .ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+  .ov-item{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:15px 17px;text-align:left;transition:all .15s;}
+  .ov-item:hover{border-color:var(--macaroon);background:var(--panel2);transform:translateY(-2px);}
+  .ov-item .ovk{font-family:var(--mono);font-size:11px;color:var(--macaroon);letter-spacing:.1em;}
+  .ov-item .ovt{font-family:var(--serif);font-size:19px;color:var(--cream);margin-top:5px;}
+  .ov-item .ovn{font-size:12px;color:var(--soft);margin-top:4px;}
+
+  /* responsive */
+  @media (max-width:880px){
+    .cols-2,.cols-3,.cols-4,.split,.split-r{grid-template-columns:1fr;}
+    .divider{grid-template-columns:1fr;}
+    .bar{grid-template-columns:96px 1fr 38px;}
+    .flow{gap:8px;}
+    .arrow{display:none;}
+    .node{min-width:calc(50% - 8px);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .slide,.fc-inner,.bar .bf,.progress span{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="slides" id="slides">
+
+  <!-- 1 · TITLE -->
+  <section class="slide active">
+    <div></div>
+    <div class="title-wrap">
+      <div class="title-eyebrow">
+        <span class="glass-icon">🥃</span>
+        <span class="kicker" style="margin:0;"><span class="dotk"></span>MKTG 416 · Global Marketing Strategy</span>
+        <span class="title-rule"></span>
+        <span class="tag">Live Demo · Chapter 15</span>
+      </div>
+      <h1 class="title-main">Globally Integrated<br><span class="l2">Marketing Communications</span></h1>
+      <p class="sub">Speaking to every public — customers, partners, governments, the world — with one clear, consistent voice across borders. Plus the class case: <span class="em">Scotch Whisky in China.</span></p>
+      <div class="meta-grid">
+        <span class="pill">Chapter 15 · full coverage</span>
+        <span class="pill">Case · Diageo &amp; Pernod-Ricard</span>
+        <span class="pill k">9 interactive tools — run them live</span>
+        <span class="pill">Group 5</span>
+      </div>
+      <p class="hint" style="margin-top:10px;">Use the ← → arrow keys (or the buttons below) to move. Tap <b style="color:var(--macaroon)">Sections</b> to jump anywhere.</p>
+    </div>
+  </section>
+
+  <!-- 2 · AGENDA -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>What's inside</div><h2>The plan for the next 50 slides</h2></div><div class="sno"></div></div>
+    <div class="content cols-2 stretch">
+      <div class="panel ac-gold lift">
+        <h4>Five learning objectives</h4>
+        <ol class="steps">
+          <li><b>The communication process</b> — how a single message model explains all of international marketing</li>
+          <li><b>Advertising management</b> — the five steps to build a program</li>
+          <li><b>Message appeals</b> — traditional &amp; culturally-based ways to persuade</li>
+          <li><b>Executional frameworks</b> — how appeals are actually delivered</li>
+          <li><b>Alternative marketing</b> — buzz, guerrilla, placement, lifestyle</li>
+        </ol>
+      </div>
+      <div class="gcol">
+        <div class="panel ac-amber">
+          <h4>The class case</h4>
+          <p><span class="hot">Scotch Whisky in China</span> — Johnnie Walker (Diageo) vs Chivas Regal (Pernod-Ricard), and what Hofstede's culture data tells us about how to advertise to Chinese consumers.</p>
+        </div>
+        <div class="panel ac-gold">
+          <h4>9 tools you can run right here</h4>
+          <p class="note">Communication simulator · context sorter · budget builder · creative-brief generator · appeal picker · <b style="color:var(--macaroon)">Hofstede explorer (China vs France)</b> · positioning selector · framework matcher · glossary flashcards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · CHAPTER OVERVIEW -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Overview</div><h2>One program, many voices</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="panel lift">
+        <p class="lead">A <span class="hot">globally integrated marketing communications program</span> is a carefully designed combination of <strong>all</strong> messages a firm sends to its internal and external publics.</p>
+        <div style="height:14px"></div>
+        <div class="cols-2" style="display:grid;gap:12px;">
+          <div><h4>Internal publics</h4><p class="note">Employees · board of directors · affiliates</p></div>
+          <div><h4>External publics</h4><p class="note">Customers · suppliers · intermediaries · media · the public · government</p></div>
+        </div>
+        <div style="height:14px"></div>
+        <p>An effective system speaks to all of them with a clear, consistent voice that represents the firm's image, positioning, brand status, and approach to business.</p>
+      </div>
+      <div class="gcol">
+        <div class="panel ac-gold">
+          <h4>The promotions mix</h4>
+          <div class="pillrow">
+            <span class="pill k">Advertising</span><span class="pill">Personal selling</span>
+            <span class="pill">Sales promotion</span><span class="pill">Public relations</span>
+            <span class="pill k">Digital communication</span>
+          </div>
+          <p class="note" style="margin-top:12px;">This chapter focuses on <strong>advertising</strong> + alternative methods. The optimal mix depends on customer and channel-partner needs.</p>
+        </div>
+        <div class="panel ac-amber">
+          <h4>Why "integrated"?</h4>
+          <p class="note">Offline and digital efforts must deliver <strong>one</strong> message across every channel — harder still when it crosses borders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · LO1 DIVIDER -->
+  <section class="slide" data-menu="LO1 · The Communication Process" data-mn="Sl. 4">
+    <div></div>
+    <div class="divider">
+      <div class="lo-big">01</div>
+      <div>
+        <div class="lo-q">Learning Objective 1</div>
+        <h2>How the individual communication model explains international marketing</h2>
+        <p class="ddesc">Every ad, every sales call, every billboard is one model running: an idea is encoded, carried, decoded, and answered — with noise trying to break it the whole way.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · COMMUNICATION MODEL -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>The Communication Process</div><h2>Sender to receiver — and back</h2></div><div class="sno"></div></div>
+    <div class="content gcol vcenter">
+      <div class="flow">
+        <div class="node lit"><div class="nt">Sender</div><div class="nd">the idea (ideation)</div></div><span class="arrow">→</span>
+        <div class="node"><div class="nt">Encoding</div><div class="nd">verbal + nonverbal cues</div></div><span class="arrow">→</span>
+        <div class="node"><div class="nt">Transmission</div><div class="nd">any medium / device</div></div><span class="arrow">→</span>
+        <div class="node"><div class="nt">Decoding</div><div class="nd">receiver's senses</div></div><span class="arrow">→</span>
+        <div class="node"><div class="nt">Receiver</div><div class="nd">the audience</div></div>
+      </div>
+      <div class="cols-2 stretch" style="display:grid;gap:14px;">
+        <div class="panel ac-gold"><h4>Feedback</h4><p class="note">The receiver's response — verbal or nonverbal. A nod, a laugh, "I disagree," a website click, a purchase. In advertising, feedback is gathered through focus groups and market research.</p></div>
+        <div class="panel ac-amber"><h4>Noise</h4><p class="note">Everything that distorts or disrupts the message at any stage. Overcoming noise is the whole job — and noise multiplies across cultures.</p></div>
+      </div>
+      <p class="note">An advertising message = sender (the <strong>company</strong>) → transmission device (a <strong>TV signal</strong>) → receiver (the <strong>audience</strong>). Same five parts, bigger stakes.</p>
+    </div>
+  </section>
+
+  <!-- 6 · TOOL 1: COMMUNICATION SIMULATOR -->
+  <section class="slide" data-menu="Tool · Communication Simulator" data-mn="Sl. 6">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Interactive Tool 1 of 9</div><h2>Communication &amp; Noise Simulator</h2></div><div class="sno"></div></div>
+    <div class="content">
+      <div class="tool">
+        <div class="tool-strip"><span class="tag fill">Run it</span><h3>Type a message, add noise, watch it reach the receiver</h3></div>
+        <div class="cols-2" style="display:grid;gap:18px;align-items:start;">
+          <div class="gcol">
+            <div class="field"><label for="cm-msg">Your message (the idea to send)</label>
+              <input class="inp" id="cm-msg" value="Keep walking toward success" /></div>
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span class="flabel">Communication noise</span>
+                <span class="tool-hint" id="cm-noiselbl">Low</span>
+              </div>
+              <input type="range" id="cm-noise" min="0" max="100" value="20" />
+            </div>
+            <div class="field"><label for="cm-barrier">Add a real-world barrier</label>
+              <select class="sel" id="cm-barrier">
+                <option value="none">None — clean channel</option>
+                <option value="lang">Language &amp; slang gap</option>
+                <option value="tech">Transmission device failing (weak signal)</option>
+                <option value="ctx">High-context audience (literal words don't land)</option>
+                <option value="clutter">Ad clutter (600 messages/day)</option>
+              </select></div>
+            <button class="btn primary" id="cm-send">Transmit message →</button>
+            <p class="note" id="cm-explain">Noise is everything that distorts a message. Slide it up and pick a barrier to see decoding break down.</p>
+          </div>
+          <div class="gcol">
+            <div class="field"><span class="flabel">What the receiver decodes</span>
+              <div class="msgbox" id="cm-out">—</div></div>
+            <div class="field"><span class="flabel">Fidelity (how much survived)</span>
+              <div class="bar"><div class="bl">Message intact</div><div class="bt"><div class="bf" id="cm-bar" style="background:linear-gradient(90deg,var(--macaroon),var(--amber));"></div></div><div class="bv" id="cm-pct">—</div></div>
+            </div>
+            <div class="out" id="cm-verdict"><p class="note">Press <b style="color:var(--macaroon)">Transmit</b> to send your idea through the model.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · BARRIERS TABLE 15.1 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Barriers · Table 15.1</div><h2>Three families of noise</h2></div><div class="sno"></div></div>
+    <div class="content vcenter">
+      <div class="tbl t3">
+        <div class="tr"><div class="th">Individual differences</div><div class="th">Situational factors</div><div class="th">Mechanical problems</div></div>
+        <div class="tr"><div class="td">Age</div><div class="td">Emotions (anger, depression)</div><div class="td">Language &amp; slang</div></div>
+        <div class="tr"><div class="td">Gender</div><div class="td">Context (charged settings)</div><div class="td">Technical terminology</div></div>
+        <div class="tr"><div class="td">Level of education</div><div class="td">Distractions</div><div class="td">Physical disabilities</div></div>
+        <div class="tr"><div class="td">Status</div><div class="td">—</div><div class="td">Transmission device issues</div></div>
+        <div class="tr"><div class="td">Personality</div><div class="td">—</div><div class="td">Nonverbal contradiction of the verbal message</div></div>
+      </div>
+      <p class="note">Each barrier becomes <strong>more extreme</strong> internationally — an older person is revered in one culture, dismissed in another; a "yes/no" question frustrates a high-context audience.</p>
+    </div>
+  </section>
+
+  <!-- 8 · INTERNATIONAL BARRIERS -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>International Barriers</div><h2>The seven most cited cross-border traps</h2></div><div class="sno"></div></div>
+    <div class="content cols-2 stretch">
+      <div class="panel ac-gold"><h4>Language &amp; slang</h4><p class="note">Mandarin written in characters, not letters; a translator present still isn't enough when slang differs.</p></div>
+      <div class="panel"><h4>Directness of address</h4><p class="note">Japan avoids saying "no"; the Netherlands distrusts anything but blunt, direct language.</p></div>
+      <div class="panel"><h4>Eye contact</h4><p class="note">In Canada, avoiding it seems shifty; in South Korea, looking away signals respect.</p></div>
+      <div class="panel ac-amber"><h4>Ethnocentrism</h4><p class="note">Believing one's own culture is superior — sender or receiver — breeds conflict.</p></div>
+      <div class="panel"><h4>Stereotyping</h4><p class="note">Assuming traits from race or nationality ("all Germans are rigid") warps the message.</p></div>
+      <div class="panel"><h4>Nonverbal cues</h4><p class="note">A nod means "yes" here, "no" there. The "V for victory" is obscene elsewhere.</p></div>
+      <div class="panel ac-gold" style="grid-column:1/-1;"><h4>Symbols &amp; cultural icons</h4><p class="note">Religious symbols and colors carry meaning. <span class="hot">Red signals celebration in Asian cultures</span> — a powerful, widely understood cue in advertising there.</p></div>
+    </div>
+  </section>
+
+  <!-- 9 · HIGH/LOW CONTEXT TABLE 15.2 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Table 15.2</div><h2>High-context vs low-context cultures</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="tbl t3b" style="align-self:center;">
+        <div class="tr"><div class="th"></div><div class="th" style="color:var(--macaroon)">High context</div><div class="th" style="color:var(--france)">Low context</div></div>
+        <div class="tr"><div class="td">Meaning of words</div><div class="td">From context</div><div class="td">From verbage</div></div>
+        <div class="tr"><div class="td">Nonverbal comms</div><div class="td">Strong emphasis</div><div class="td">Smaller emphasis</div></div>
+        <div class="tr"><div class="td">Symbolism</div><div class="td">Important</div><div class="td">Smaller role</div></div>
+        <div class="tr"><div class="td">Use of data</div><div class="td">Smaller role</div><div class="td">Important</div></div>
+        <div class="tr"><div class="td">Descriptions</div><div class="td">Often incomplete</div><div class="td">Fully explained</div></div>
+        <div class="tr"><div class="td">Status of speaker</div><div class="td">Major role</div><div class="td">Smaller role</div></div>
+      </div>
+      <div class="gcol">
+        <div class="panel ac-gold"><h4 style="color:var(--macaroon)">High context — many Asian cultures</h4><p class="note">Messages rely on symbols, logos, colors, and who is speaking. Visual variables carry the meaning. Communication is fast but harder for outsiders to read.</p></div>
+        <div class="panel ac-blue"><h4 style="color:var(--france)">Low context — Germany, Switzerland, U.S.</h4><p class="note">Explicit, spelled-out words. Numbers, figures, and concise claims drive the message. Advertising is more verbally oriented.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · TOOL 2: CONTEXT SORTER -->
+  <section class="slide" data-menu="Tool · Context Culture Sorter" data-mn="Sl. 10">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Interactive Tool 2 of 9</div><h2>Context Culture Sorter</h2></div><div class="sno"></div></div>
+    <div class="content">
+      <div class="tool">
+        <div class="tool-strip"><span class="tag fill">Run it</span><h3>Tap each country into the bucket where it belongs</h3><span class="tool-hint" id="cs-score">Sorted 0 / 8</span></div>
+        <div class="field" style="margin-bottom:14px;"><span class="flabel">Unsorted</span>
+          <div class="btn-row" id="cs-pool"></div></div>
+        <div class="cols-2" style="display:grid;gap:14px;">
+          <div class="panel ac-gold" style="min-height:120px;"><h4 style="color:var(--macaroon)">High context →</h4><div class="btn-row" id="cs-high" style="margin-top:10px;min-height:46px;"></div></div>
+          <div class="panel ac-blue" style="min-height:120px;"><h4 style="color:var(--france)">Low context →</h4><div class="btn-row" id="cs-low" style="margin-top:10px;min-height:46px;"></div></div>
+        </div>
+        <div class="btn-row" style="margin-top:14px;"><button class="btn primary" id="cs-check">Check my sorting</button><button class="btn" id="cs-reset">Reset</button></div>
+        <div class="out" id="cs-out" style="margin-top:12px;"><p class="note">Click a country, then it drops into the last bucket you opened — or just tap a bucket button. Sort all 8, then check.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · OVERCOMING BARRIERS -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Table 15.3</div><h2>Overcoming the barriers</h2></div><div class="sno"></div></div>
+    <div class="content cols-2 stretch">
+      <div class="panel ac-gold"><h4>Sender duties</h4>
+        <ul class="clean"><li><b>Awareness</b> of the barriers present</li><li><b>Empathy</b> — understand the receiver's background &amp; viewpoint</li><li><b>Careful attention</b> to nonverbal cues</li><li><b>Confirmation</b> — but "Do you understand?" frustrates high-context audiences</li></ul></div>
+      <div class="panel ac-blue"><h4>Receiver duties</h4>
+        <ul class="clean"><li><b>Active listening</b> — no multitasking on that overseas call</li><li><b>Seeking clarification</b> — say "I don't understand" at the right moment</li></ul>
+        <div style="height:10px"></div>
+        <h4>Two key people abroad</h4>
+        <p class="note"><strong>Translators</strong> who use the host language as a first language, and <strong>cultural assimilators</strong> who prepare you for the manners, friendliness, and respect of that country.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 · NOISE & CLUTTER -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Noise &amp; Clutter</div><h2>600 messages a day — cutting through</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="panel lift ac-amber">
+        <div class="stat"><span class="bignum">600</span><span class="stat-l">commercial messages the typical citizen of France or the U.S. meets daily</span></div>
+        <p class="note" style="margin-top:14px;"><span class="hot">Clutter</span> is the dominant form of advertising noise — the flood of messages consumers learn to tune out (DVRs skip ads, ad-blockers, looking past billboards). Cutting through it is the international advertiser's core challenge.</p>
+      </div>
+      <div class="gcol">
+        <div class="panel ac-gold"><h4>Three-exposure hypothesis</h4><p class="note">It takes <strong>three</strong> encounters before a viewer notices and recalls a message — so campaigns repeat across venues. <span class="src">(Krugman, 1972)</span></p></div>
+        <div class="panel ac-blue"><h4>Recency theory</h4><p class="note">A message need be seen only <strong>once</strong> — if the buyer is ready to purchase. <span class="src">(Freeman, 2003)</span></p></div>
+        <p class="note">Either way: continual messaging is required to survive the daily barrage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · LO2 DIVIDER -->
+  <section class="slide" data-menu="LO2 · Advertising Management" data-mn="Sl. 13">
+    <div></div>
+    <div class="divider">
+      <div class="lo-big">02</div>
+      <div>
+        <div class="lo-q">Learning Objective 2</div>
+        <h2>The five steps to build an international advertising program</h2>
+        <p class="ddesc">Political, legal, language, cultural, economic, and infrastructure forces shape every decision — but the spine of the process is always the same five moves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · FIVE STEPS TABLE 15.4 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Table 15.4</div><h2>Advertising management, step by step</h2></div><div class="sno"></div></div>
+    <div class="content vcenter">
+      <ol class="steps" style="font-size:clamp(16px,1.6vw,22px);gap:14px;">
+        <li><b>Establish international advertising objectives</b> — above all, a clear &amp; consistent image</li>
+        <li><b>Create an international advertising budget</b> — fund the objective</li>
+        <li><b>Choose an advertising agency</b> — in-house or external</li>
+        <li><b>Oversee the advertising program</b> — guided by a creative brief</li>
+        <li><b>Assess advertising effectiveness</b> — attitudinal &amp; behavioral</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 15 · STEP 1 OBJECTIVES TABLE 15.5 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Step 1 · Table 15.5</div><h2>Choosing objectives</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="panel ac-gold">
+        <h4>International advertising objectives</h4>
+        <div class="pillrow" style="margin-top:6px;">
+          <span class="pill k">Create brand &amp; product awareness</span>
+          <span class="pill">Build / improve brand image</span>
+          <span class="pill">Increase sales / market share</span>
+          <span class="pill">Persuade customers to try</span>
+          <span class="pill">Provide information</span>
+          <span class="pill">Support other marketing efforts</span>
+          <span class="pill">Encourage action</span>
+        </div>
+      </div>
+      <div class="gcol">
+        <div class="panel ac-amber"><h4>When you enter a new country</h4><p class="note"><strong>Awareness</strong> comes first, then persuasion and action.</p></div>
+        <div class="panel"><h4>When circumstances change</h4><p class="note"><strong>Information</strong> leads — after a merger, a disaster, or negative publicity.</p></div>
+        <div class="panel ac-blue"><h4>Growth &amp; maturity</h4><p class="note"><strong>Sales &amp; market share</strong> become the goal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 · STEP 2 BUDGET METHODS -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Step 2 · Budgeting</div><h2>Four ways to set the budget</h2></div><div class="sno"></div></div>
+    <div class="content cols-2 stretch">
+      <div class="panel ac-gold"><h4>Percentage of sales</h4><p class="note">A % of overall company, single-market, or regional sales. Simple, but spends on yesterday's results.</p></div>
+      <div class="panel"><h4>Match the competition</h4><p class="note">Spend what a key competitor spends in that market. Defensive, not strategic.</p></div>
+      <div class="panel ac-blue"><h4>Arbitrary allocation</h4><p class="note">Set it at whatever leaders believe is best — or can afford. Fast, but unjustified.</p></div>
+      <div class="panel ac-amber"><h4>Objective &amp; task</h4><p class="note">The most rigorous: assign a sum to the <strong>objective chosen</strong>. Awareness vs market share cost different amounts.</p></div>
+    </div>
+  </section>
+
+  <!-- 17 · TOOL 3: BUDGET BUILDER -->
+  <section class="slide" data-menu="Tool · Budget Builder" data-mn="Sl. 17">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Interactive Tool 3 of 9</div><h2>Advertising Budget Builder</h2></div><div class="sno"></div></div>
+    <div class="content">
+      <div class="tool">
+        <div class="tool-strip"><span class="tag fill">Run it</span><h3>Pick a method, enter the numbers, get the budget</h3></div>
+        <div class="seg" id="bb-seg" style="margin-bottom:16px;">
+          <button class="active" data-m="pct">% of sales</button>
+          <button data-m="match">Match competitor</button>
+          <button data-m="arb">Arbitrary</button>
+          <button data-m="obj">Objective &amp; task</button>
+        </div>
+        <div class="cols-2" style="display:grid;gap:18px;align-items:start;">
+          <div class="gcol" id="bb-inputs"></div>
+          <div class="gcol">
+            <div class="out ok" style="border-style:solid;"><h4>Recommended budget</h4><div class="bignum" id="bb-amount" style="margin:4px 0;">$0</div><p class="note" id="bb-method">—</p></div>
+            <div class="out" id="bb-note"><p class="note">Switch methods above to see how the same campaign gets funded four different ways.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 · STEP 3 CHOOSE AGENCY -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Step 3 · Table 15.7</div><h2>In-house, or hire an agency?</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="gcol">
+        <div class="panel ac-gold"><h4>In-house</h4><p class="note">Locals know host-country conditions and the product best; usually cheaper. Can still retain boutiques for media buying, copy, filming, or design.</p></div>
+        <div class="panel ac-blue"><h4>External agency</h4><p class="note">Local shop, or a global network (WPP, Omnicom, Publicis, Dentsu, Havas) with a subsidiary in the target country.</p></div>
+      </div>
+      <div class="panel ac-amber">
+        <h4>Selection criteria (top two matter most)</h4>
+        <ul class="clean">
+          <li><b>Familiarity with local circumstances</b> — culture, law, language, slang</li>
+          <li><b>Familiarity with the company / industry</b></li>
+          <li>Size of the agency vs the client</li>
+          <li>Relevant experience · no conflicts of interest</li>
+          <li>Creative ability · services provided · chemistry</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 · STEP 4 CREATIVE BRIEF TABLE 15.8 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Step 4 · Table 15.8</div><h2>The creative brief — the program's template</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="panel ac-gold">
+        <h4>Five elements of a creative brief</h4>
+        <ol class="steps">
+          <li><b>Advertising objective</b> — selected before anything moves</li>
+          <li><b>Target audience</b> — by demographics, psychographics, geography, product use</li>
+          <li><b>Advertising message</b> — one clear sentence; the unique selling proposition</li>
+          <li><b>Message support</b> — facts, research findings, endorsements that prove the claim</li>
+          <li><b>Constraints</b> — legal restrictions, warnings, warranties</li>
+        </ol>
+      </div>
+      <div class="panel ac-amber" style="align-self:center;">
+        <h4>One message rule</h4>
+        <p>Typically <strong>only one</strong> message per advertisement, built on the product's unique selling proposition. Trying to send several at once just creates confusion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 · TOOL 4: CREATIVE BRIEF GENERATOR -->
+  <section class="slide" data-menu="Tool · Creative Brief Generator" data-mn="Sl. 20">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Interactive Tool 4 of 9</div><h2>Creative Brief Generator</h2></div><div class="sno"></div></div>
+    <div class="content">
+      <div class="tool">
+        <div class="tool-strip"><span class="tag fill">Run it</span><h3>Fill in the five fields — get a clean, ready-to-use brief</h3></div>
+        <div class="cols-2" style="display:grid;gap:18px;align-items:start;">
+          <div class="gcol">
+            <div class="field"><label for="cb-prod">Product / brand</label><input class="inp" id="cb-prod" value="Johnnie Walker — Blue Label" /></div>
+            <div class="field"><label for="cb-obj">Objective</label>
+              <select class="sel" id="cb-obj"><option>Create brand &amp; product awareness</option><option selected>Build / improve brand image</option><option>Increase sales / market share</option><option>Persuade customers to try</option><option>Provide information</option><option>Encourage action</option></select></div>
+            <div class="field"><label for="cb-aud">Target audience</label><input class="inp" id="cb-aud" value="Status-driven businessmen, 35–45, networking in China" /></div>
+            <div class="field"><label for="cb-msg">Message (one sentence)</label><input class="inp" id="cb-msg" value="Real achievement is recognized by those around you" /></div>
+            <div class="field"><label for="cb-sup">Message support</label><input class="inp" id="cb-sup" value="Peer & family recognition; aspirational heritage of the brand" /></div>
+            <div class="field"><label for="cb-con">Constraints</label><input class="inp" id="cb-con" value="China limits alcohol ad placement; respect local self-regulation codes" /></div>
+            <button class="btn primary" id="cb-build">Generate brief →</button>
+          </div>
+          <div class="gcol">
+            <div class="out" id="cb-out" style="min-height:320px;"><p class="note">Your formatted creative brief appears here, ready to hand to an agency.</p></div>
+            <button class="btn" id="cb-copy">Copy brief to clipboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 · MEDIA TYPES TABLE 15.9 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Media · Table 15.9</div><h2>Traditional · nontraditional · digital</h2></div><div class="sno"></div></div>
+    <div class="content cols-3 stretch">
+      <div class="panel ac-gold"><h4>Traditional</h4><p class="note">Television · radio · magazines · newspapers · billboard / outdoor · direct mail. Often government-controlled — state media may bar an ad.</p></div>
+      <div class="panel ac-amber"><h4>Nontraditional</h4><p class="note">Video-game ads · movie trailers · subway tunnels · in-flight magazines · take-out bags · branded clothing · mall signs · kiosks · posters. The more developed the economy, the more options.</p></div>
+      <div class="panel ac-blue"><h4>Digital</h4><p class="note">SEO &amp; online ads · social media &amp; EWOM · mobile / text ads · email · review sites &amp; blogs · programmatic. Mobile is overtaking desktop ad revenue.</p></div>
+    </div>
+  </section>
+
+  <!-- 22 · MEDIA SELECTION FACTORS -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Media Selection</div><h2>Cost · availability · coverage</h2></div><div class="sno"></div></div>
+    <div class="content cols-3 stretch">
+      <div class="panel ac-gold"><h4>Cost</h4><p class="note">Traditional ad time keeps rising worldwide, while firms demand proof of tangible results — accountability pressures agencies for faster responses.</p></div>
+      <div class="panel ac-amber"><h4>Availability</h4><p class="note">A preferred medium may simply be banned. In China, Facebook, Gmail, Twitter, and YouTube are blocked.</p></div>
+      <div class="panel ac-blue"><h4>Coverage</h4><p class="note">Even available media may not reach geographically dispersed customers — signals, distribution, and billboard laws all limit reach.</p></div>
+    </div>
+  </section>
+
+  <!-- 23 · STEP 5 ASSESS EFFECTIVENESS TABLE 15.10 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Step 5 · Table 15.10</div><h2>Did it work? Two kinds of effect</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="tbl t2" style="align-self:center;">
+        <div class="tr"><div class="th">Attitudinal</div><div class="th">Behavioral</div></div>
+        <div class="tr"><div class="td">Brand recognition</div><div class="td">Inquiries</div></div>
+        <div class="tr"><div class="td">Brand recall</div><div class="td">Website visits</div></div>
+        <div class="tr"><div class="td">Recall of the ad</div><div class="td">Store traffic</div></div>
+        <div class="tr"><div class="td">Perceptions of position</div><div class="td">Direct-marketing responses</div></div>
+        <div class="tr"><div class="td">Brand loyalty</div><div class="td">Redemptions (coupons, contests)</div></div>
+        <div class="tr"><div class="td">Brand equity</div><div class="td">Sales / unit volume change</div></div>
+      </div>
+      <div class="gcol">
+        <div class="panel ac-gold"><h4>Three scheduling formats</h4><ul class="clean"><li><b>Continuous</b> — runs steadily all year</li><li><b>Pulsating</b> — steady, with bursts at key seasons</li><li><b>Discontinuous</b> — silent, then heavy at one season</li></ul></div>
+        <div class="panel ac-amber"><h4>Patience required</h4><p class="note">Recognition &amp; recall come fast; position, loyalty, and equity take time — especially in a new country.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 · STANDARDIZATION OR ADAPTATION -->
+  <section class="slide" data-menu="Standardization vs Adaptation" data-mn="Sl. 24">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Strategic Choice</div><h2>Standardize the message, or adapt it?</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="panel lift ac-gold">
+        <p class="lead">The trend is toward <span class="hot">standardized messages</span> as media spreads — but the product underneath can still change by market.</p>
+        <p class="note" style="margin-top:12px;">A consistent voice with only language translation keeps a brand recognizable everywhere ads "bleed" across borders.</p>
+      </div>
+      <div class="gcol">
+        <div class="panel ac-amber"><h4>Standard message, adapted product</h4><p class="note"><strong>Knorr</strong> — same brand, logo, and image; goulash soup in Hungary, chicken noodle in Singapore. <strong>Audi</strong> — adapted to local law, consistent message.</p></div>
+        <div class="panel ac-blue"><h4>Adapted brand &amp; message</h4><p class="note"><strong>Tide</strong> is sold as <em>Vizir</em> in Poland and <em>Daz</em> in the UK — different names, same package design, so communications must adapt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 25 · INTERNATIONAL LAW TABLE 15.11 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Law &amp; Table 15.11</div><h2>Law shapes what you can say</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="gcol">
+        <div class="panel ac-gold"><h4>Hard law</h4><p class="note">EU's Unfair Commercial Practices Directive (2005); India's Indecent Representation of Women Act (1986) and its 2003 tobacco/liquor act. Alcohol rules differ across the EU — Sweden bans alcohol ads outright.</p></div>
+        <div class="panel ac-blue"><h4>Self-regulation (preferred)</h4><p class="note">EASA in Europe, the Advertising Standards Council of India, and three Chinese advertising associations help marketers stay within bounds.</p></div>
+      </div>
+      <div class="panel ac-amber" style="align-self:center;">
+        <h4>Alcohol &amp; tobacco — selected countries</h4>
+        <ul class="clean">
+          <li><b>Norway</b> — alcohol advertising banned; tobacco banned</li>
+          <li><b>Pakistan</b> — alcohol advertising banned</li>
+          <li><b>Russia</b> — alcohol banned from almost all media</li>
+          <li><b>Guatemala</b> — allowed, with a few restrictions</li>
+        </ul>
+        <p class="src" style="margin-top:8px;">Directly relevant to our spirits case.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 26 · LO3 DIVIDER -->
+  <section class="slide" data-menu="LO3 · Message Appeals" data-mn="Sl. 26">
+    <div></div>
+    <div class="divider">
+      <div class="lo-big">03</div>
+      <div>
+        <div class="lo-q">Learning Objective 3</div>
+        <h2>Traditional and culturally-based advertising appeals</h2>
+        <p class="ddesc">Match the message's objective to the medium and the appeal — then bend the appeal to the culture using Hofstede's dimensions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 27 · TRADITIONAL APPEALS -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Message Design</div><h2>Seven traditional appeals</h2></div><div class="sno"></div></div>
+    <div class="content cols-3 stretch">
+      <div class="panel ac-gold"><h4>Fear</h4><p class="note">Walks a fine line — too much and viewers turn away. Body odor is "catastrophic" in the West, trivial elsewhere.</p></div>
+      <div class="panel"><h4>Humor</h4><p class="note">Built on incongruity (universal) — but <em>what</em> is unexpected differs by country, and religion limits its use.</p></div>
+      <div class="panel ac-amber"><h4>Sex / sensuality</h4><p class="note">Nude celebrities sell milk in Chile; banned entirely in much of the Middle East.</p></div>
+      <div class="panel ac-blue"><h4>Music</h4><p class="note">Background to another appeal, or the primary element. Tailored to local taste.</p></div>
+      <div class="panel"><h4>Rationality</h4><p class="note">Facts and benefits — common in B2B. India's $1M Thums Up spot used a rational celebrity appeal.</p></div>
+      <div class="panel ac-gold"><h4>Emotions</h4><p class="note">Friendship, trust, family bonds. Western Union's mother-and-son spot in El Salvador worked.</p></div>
+      <div class="panel ac-amber" style="grid-column:span 3;"><h4>Scarcity</h4><p class="note">Limited-time offers tied to events (World Cup, Olympics) or holidays — and a fit for bottom-of-the-pyramid buyers who pounce on deals.</p></div>
+    </div>
+  </section>
+
+  <!-- 28 · TOOL 5: APPEAL PICKER -->
+  <section class="slide" data-menu="Tool · Appeal Picker" data-mn="Sl. 28">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Interactive Tool 5 of 9</div><h2>Advertising Appeal Picker</h2></div><div class="sno"></div></div>
+    <div class="content">
+      <div class="tool">
+        <div class="tool-strip"><span class="tag fill">Run it</span><h3>Choose your goal and audience — get the appeal that fits</h3></div>
+        <div class="cols-2" style="display:grid;gap:18px;align-items:start;">
+          <div class="gcol">
+            <div class="field"><label for="ap-obj">Advertising objective</label>
+              <select class="sel" id="ap-obj">
+                <option value="image">Build / improve brand image</option>
+                <option value="info">Provide information (B2B, technical)</option>
+                <option value="action">Encourage immediate action</option>
+                <option value="loyalty">Deepen brand loyalty</option>
+                <option value="trial">Persuade customers to try</option>
+              </select></div>
+            <div class="field"><label for="ap-cult">Dominant cultural trait of the market</label>
+              <select class="sel" id="ap-cult">
+                <option value="ua">High uncertainty avoidance</option>
+                <option value="short">Short-term orientation</option>
+                <option value="fem">Feminine / collectivist</option>
+                <option value="masc">Masculine / individualist</option>
+                <option value="relig">Religiously conservative</option>
+              </select></div>
+            <button class="btn primary" id="ap-go">Recommend an appeal →</button>
+            <p class="note">The tool weighs your goal against the culture and explains the trade-off — the same logic our case needs for China.</p>
+          </div>
+          <div class="gcol">
+            <div class="out ok" id="ap-out" style="min-height:200px;border-style:solid;"><h4>Recommended appeal</h4><p class="note">Pick an objective and a culture, then press recommend.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 29 · CULTURAL PARADOXES -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Cultural Paradoxes</div><h2>Why Western instincts mislead</h2></div><div class="sno"></div></div>
+    <div class="content cols-2 stretch">
+      <div class="panel ac-gold"><h4>Equality paradox</h4><p class="note">Europe reads equality as even <em>income</em>; the UK &amp; NZ read it as <em>opportunity</em>. Same word, opposite ad implications.</p></div>
+      <div class="panel ac-amber"><h4>Dependence / freedom paradox</h4><p class="note">Collectivist Japan keeps children dependent longer; low-power-distance cultures push early self-reliance.</p></div>
+      <div class="panel ac-blue"><h4>Success paradox</h4><p class="note">Masculine Britain says "best" and "better"; feminine Sweden whispers <em>"True refinement comes from within"</em> (Volvo).</p></div>
+      <div class="panel"><h4>The value paradox</h4><p class="note">Advertising sells what a society <em>lacks</em>. GLOBE found cultures value most what they practice <em>least</em> — so use Hofstede scores <strong>with caution</strong>.</p></div>
+    </div>
+  </section>
+
+  <!-- 30 · HOFSTEDE DIMENSIONS TABLE 15.12 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Table 15.12</div><h2>Five dimensions that steer the appeal</h2></div><div class="sno"></div></div>
+    <div class="content cols-2 stretch">
+      <div class="panel ac-gold"><h4>Power distance</h4><p class="note">High → status &amp; prestige claims, elders advising the young. Low → independence, a child standing on his own (Blue Band, Netherlands).</p></div>
+      <div class="panel ac-amber"><h4>Individualism / collectivism</h4><p class="note">Individualist → "Just do it," a person alone. Collectivist → sharing, groups, social settings. ~70% of the world is collectivist.</p></div>
+      <div class="panel ac-blue"><h4>Masculinity / femininity</h4><p class="note">Masculine → winning, "bigger is better," "the #1 pain reliever." Feminine → caring, softness, protecting a loved one.</p></div>
+      <div class="panel"><h4>Uncertainty avoidance</h4><p class="note">High → proof, testing, expert testimonials, detail (Russia's Purity Line). Low → loose, light ("One love, one life," Jamaica).</p></div>
+      <div class="panel ac-gold" style="grid-column:1/-1;"><h4>Long- / short-term orientation</h4><p class="note">Long → mountains, trees, future generations, stability (LG Korea). Short → urgency, "Buy now!", instant pleasure (Häagen-Dazs UK).</p></div>
+    </div>
+  </section>
+
+  <!-- 31 · TOOL 6: HOFSTEDE EXPLORER (SIGNATURE) -->
+  <section class="slide" data-menu="★ Tool · Hofstede Explorer (China vs France)" data-mn="Sl. 31">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Interactive Tool 6 of 9 · Case centerpiece</div><h2>Hofstede Culture Explorer — China vs France</h2></div><div class="sno"></div></div>
+    <div class="content">
+      <div class="tool">
+        <div class="tool-strip"><span class="tag fill">Run it</span><h3>Toggle countries &amp; tap any dimension to see what it means for the ad</h3>
+          <div class="legend" style="margin-left:auto;"><span><span class="swatch" style="background:var(--china)"></span>China</span><span><span class="swatch" style="background:var(--france)"></span>France</span></div>
+        </div>
+        <div class="split" style="display:grid;gap:18px;align-items:start;">
+          <div class="gcol">
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button class="chip active" id="hx-china">China ✓</button>
+              <button class="chip active" id="hx-france">France ✓</button>
+            </div>
+            <canvas id="hx-canvas" height="300"></canvas>
+            <p class="note">Source data: case Hofstede chart. Click a bar's label below to read its advertising implication.</p>
+            <div class="btn-row" id="hx-dims"></div>
+          </div>
+          <div class="out" id="hx-out" style="min-height:280px;align-self:stretch;"><h4>Reading the cultures</h4><p class="note" id="hx-read">China and France differ most on <b style="color:var(--macaroon)">Individualism</b> (20 vs 71) and <b style="color:var(--macaroon)">Uncertainty Avoidance</b> (30 vs 86). Tap a dimension for the ad takeaway.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 32 · POSITIONING STRATEGIES -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Positioning</div><h2>Global · local · foreign consumer culture</h2></div><div class="sno"></div></div>
+    <div class="content cols-3 stretch">
+      <div class="panel ac-gold"><h4>Global (GCCP)</h4><p class="note">Tie the brand to worldwide symbols &amp; values. For young, cosmopolitan, open consumers. e.g. positioning as a "time saver."</p></div>
+      <div class="panel ac-amber"><h4>Local (LCCP)</h4><p class="note">Use local symbols, norms, identity. For ethnocentric, traditional buyers. e.g. "Buy British," "Buy Polish."</p></div>
+      <div class="panel ac-blue"><h4>Foreign (FCCP)</h4><p class="note">Position as desirably foreign. e.g. French perfume in the U.S., Swiss watches in England.</p></div>
+      <div class="panel" style="grid-column:1/-1;"><h4>Mix &amp; match</h4><p class="note"><strong>HSBC</strong> — "The world's local bank" — blends global <em>and</em> local symbols. The same brand can be foreign in one country, local in another.</p></div>
+    </div>
+  </section>
+
+  <!-- 33 · TOOL 7: POSITIONING SELECTOR -->
+  <section class="slide" data-menu="Tool · Positioning Selector" data-mn="Sl. 33">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Interactive Tool 7 of 9</div><h2>Positioning Strategy Selector</h2></div><div class="sno"></div></div>
+    <div class="content">
+      <div class="tool">
+        <div class="tool-strip"><span class="tag fill">Run it</span><h3>Answer three questions — get a positioning recommendation</h3></div>
+        <div class="cols-2" style="display:grid;gap:18px;align-items:start;">
+          <div class="gcol">
+            <div class="field"><label for="ps-known">Is the brand already known as global?</label>
+              <select class="sel" id="ps-known"><option value="yes">Yes — widely recognized as global</option><option value="no">No — new / unknown here</option></select></div>
+            <div class="field"><label for="ps-aud">Target consumer mindset</label>
+              <select class="sel" id="ps-aud"><option value="cosmo">Young, cosmopolitan, modern</option><option value="trad">Traditional, ethnocentric, local-proud</option><option value="aspire">Aspires to foreign prestige</option></select></div>
+            <div class="field"><label for="ps-origin">Does origin add value?</label>
+              <select class="sel" id="ps-origin"><option value="no">No special origin appeal</option><option value="yes">Yes — origin signals quality/luxury</option></select></div>
+            <button class="btn primary" id="ps-go">Recommend positioning →</button>
+            <p class="note">This is exactly the choice in <strong>Case Question 1</strong> for Diageo &amp; Pernod-Ricard in China.</p>
+          </div>
+          <div class="gcol">
+            <div class="out ok" id="ps-out" style="min-height:230px;border-style:solid;"><h4>Recommended positioning</h4><p class="note">Set the three answers, then press recommend.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 34 · LO4 DIVIDER -->
+  <section class="slide" data-menu="LO4 · Executional Frameworks" data-mn="Sl. 34">
+    <div></div>
+    <div class="divider">
+      <div class="lo-big">04</div>
+      <div>
+        <div class="lo-q">Learning Objective 4</div>
+        <h2>Adapting executional frameworks to the world</h2>
+        <p class="ddesc">An appeal is <em>what</em> you say; the executional framework is <em>how</em> it's delivered — and it must match the culture too.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 35 · MESSAGE STRATEGIES -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Message Strategy</div><h2>Cognitive · affective · conative</h2></div><div class="sno"></div></div>
+    <div class="content cols-3 stretch">
+      <div class="panel ac-gold"><h4>Cognitive</h4><p class="note">Rational arguments &amp; product facts. Fits rational cultures, high uncertainty avoidance, and long-term orientation. In high power distance, a parent/teacher explains.</p></div>
+      <div class="panel ac-amber"><h4>Affective</h4><p class="note">Feelings &amp; emotions matched to the brand (resonance). Fits feminine, low-power-distance, and collectivist cultures — family, friends, belonging.</p></div>
+      <div class="panel ac-blue"><h4>Conative</h4><p class="note">Drives a direct response — a visit or purchase. Fits short-term cultures; masculine "Take action now," individualist "Do this for yourself."</p></div>
+    </div>
+  </section>
+
+  <!-- 36 · TRADITIONAL EXECUTIONAL FRAMEWORKS TABLE 15.13 -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Table 15.13</div><h2>Eight traditional executional frameworks</h2></div><div class="sno"></div></div>
+    <div class="content cols-4 stretch">
+      <div class="panel ac-gold"><h4>Animation</h4><p class="note">Cartoon figures; shows the impossible; reads as modern.</p></div>
+      <div class="panel"><h4>Slice-of-life</h4><p class="note">Encounter→problem→interaction→solution. Fits high-context, collectivist, feminine cultures.</p></div>
+      <div class="panel ac-amber"><h4>Dramatization</h4><p class="note">Slice-of-life with intensity; high-context expressive cultures.</p></div>
+      <div class="panel"><h4>Testimonial</h4><p class="note">Satisfied customers; friends &amp; family persuade in collectivist/feminine cultures.</p></div>
+      <div class="panel ac-blue"><h4>Authoritative</h4><p class="note">Experts; high power distance + uncertainty avoidance + B2B.</p></div>
+      <div class="panel"><h4>Demonstration</h4><p class="note">Show the benefit; masculine = superiority, feminine = caring.</p></div>
+      <div class="panel ac-gold"><h4>Fantasy</h4><p class="note">Escape, romance, status; weak in logical cultures.</p></div>
+      <div class="panel ac-amber"><h4>Informative</h4><p class="note">Straight facts; low-context, uncertainty-avoiding, B2B.</p></div>
+    </div>
+  </section>
+
+  <!-- 37 · INTERNATIONAL EXECUTIONAL FRAMEWORKS -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Global Markets</div><h2>Seven international executional forms</h2></div><div class="sno"></div></div>
+    <div class="content cols-3 stretch">
+      <div class="panel ac-gold"><h4>Announcement</h4><p class="note">Facts without people; low-context cultures.</p></div>
+      <div class="panel ac-amber"><h4>Association transfer</h4><p class="note">Lifestyle, metaphor, metonymy, celebrity (Jackie Chan).</p></div>
+      <div class="panel ac-blue"><h4>Lesson</h4><p class="note">Facts &amp; arguments as a lecture; presenter, testimonial, vignette, demonstration.</p></div>
+      <div class="panel"><h4>Drama</h4><p class="note">Heightened story tension to capture attention.</p></div>
+      <div class="panel ac-gold"><h4>Entertainment</h4><p class="note">Comedy, musicals, satire — but humor rarely crosses borders.</p></div>
+      <div class="panel ac-amber"><h4>Imagination</h4><p class="note">Make-believe worlds. Cif's animated bear: Coccolino in Italy, Kuschelweich in Germany.</p></div>
+      <div class="panel ac-blue" style="grid-column:span 3;"><h4>Special effects</h4><p class="note">Animation, camera tricks, music combined — MTV promotes itself globally this way. Note: comparative ads are banned in Argentina, China, El Salvador, Italy &amp; South Africa.</p></div>
+    </div>
+  </section>
+
+  <!-- 38 · TOOL 8: FRAMEWORK MATCHER -->
+  <section class="slide" data-menu="Tool · Framework Matcher" data-mn="Sl. 38">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Interactive Tool 8 of 9</div><h2>Executional Framework Matcher</h2></div><div class="sno"></div></div>
+    <div class="content">
+      <div class="tool">
+        <div class="tool-strip"><span class="tag fill">Run it</span><h3>Match the culture trait to its best-fit framework — then check</h3><span class="tool-hint" id="fm-score">0 / 5 correct</span></div>
+        <div class="gcol" id="fm-rows"></div>
+        <div class="btn-row" style="margin-top:6px;"><button class="btn primary" id="fm-check">Check answers</button><button class="btn" id="fm-reset">Shuffle again</button></div>
+        <div class="out" id="fm-out" style="margin-top:12px;"><p class="note">For each culture on the left, pick the framework the chapter pairs it with.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 39 · LO5 DIVIDER -->
+  <section class="slide" data-menu="LO5 · Alternative Marketing" data-mn="Sl. 39">
+    <div></div>
+    <div class="divider">
+      <div class="lo-big">05</div>
+      <div>
+        <div class="lo-q">Learning Objective 5</div>
+        <h2>Alternative marketing communications</h2>
+        <p class="ddesc">When clutter wins, creativity reaches people in comfortable settings — through buzz, surprise, story, and lifestyle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 40 · BUZZ & GUERRILLA -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Alternative Marketing</div><h2>Buzz &amp; guerrilla marketing</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="panel ac-gold">
+        <h4>Buzz (word-of-mouth)</h4>
+        <ul class="clean"><li>Consumers who <b>like a brand</b> and tell others</li><li><b>Sponsored</b> consumers — brand ambassadors &amp; evangelists (Red Bull campus parties)</li><li><b>Employees</b> spreading the word — openly, or posing as a "regular person"</li></ul>
+        <p class="note" style="margin-top:10px;">Three stages, like a virus: <strong>inoculation → incubation → infection.</strong></p>
+      </div>
+      <div class="panel ac-amber">
+        <h4>Guerrilla</h4>
+        <p class="note">Aggressive, grassroots, one-on-one, built on surprise. In Shanghai, video screens in taxis reached white-collar riders — half of Christina Aguilera's concert tickets were booked from the taxi number.</p>
+        <p class="note" style="margin-top:10px;">Skoda's Facebook "made of lovely stuff" / "made of meaner stuff" contests gave away cars and created huge buzz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 41 · PLACEMENT / BRANDED / LIFESTYLE / BoP -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Alternative Marketing</div><h2>Placement · branded entertainment · lifestyle</h2></div><div class="sno"></div></div>
+    <div class="content cols-2 stretch">
+      <div class="panel ac-gold"><h4>Product placement</h4><p class="note">Planned insertion of a brand into a movie/show — Coca-Cola's glass on the <em>American Idol</em> judges' table.</p></div>
+      <div class="panel ac-blue"><h4>Branded entertainment</h4><p class="note">The brand woven into the story — Nicorette in <em>The Eleventh Hour</em>; American Airlines in <em>Up in the Air</em>. Make it fit, feature it, and forge emotion.</p></div>
+      <div class="panel ac-amber"><h4>Lifestyle marketing</h4><p class="note">Reach people in hobbies, venues, festivals, markets. Match the event to the brand — opera for luxury, a rock show for energy drinks.</p></div>
+      <div class="panel"><h4>Bottom-of-the-pyramid</h4><p class="note">Lifestyle fits BoP best — these buyers may own no TV. Reach them at street markets with smaller packs at lower prices.</p></div>
+    </div>
+  </section>
+
+  <!-- 42 · ETHICAL ISSUES -->
+  <section class="slide" data-menu="Ethics in Advertising" data-mn="Sl. 42">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Ethical Issues</div><h2>The six standing criticisms</h2></div><div class="sno"></div></div>
+    <div class="content cols-3 stretch">
+      <div class="panel ac-gold"><h4>Materialism</h4><p class="note">Especially for BoP buyers — a soft drink may cost ¼ to ⅛ of a day's income. Should ads target them?</p></div>
+      <div class="panel"><h4>Raises prices</h4><p class="note">Counter-claim: ads lower prices by increasing competition and volume.</p></div>
+      <div class="panel ac-amber"><h4>Stereotypes</h4><p class="note">A thin line from segmentation; portrayals of elders, minorities, and other nations draw protest.</p></div>
+      <div class="panel ac-blue"><h4>Targets children</h4><p class="note">Cartoon characters + toys + food. Some governments restrict or ban kid-directed ads.</p></div>
+      <div class="panel"><h4>Offensive content</h4><p class="note">Beyond stereotyping — violating cultural norms leaves long-lasting damage. Screen before release.</p></div>
+      <div class="panel ac-gold"><h4>Dangerous products</h4><p class="note">Tobacco, alcohol — and "big data" abuse, like Facebook letting advertisers target by search terms.</p></div>
+    </div>
+  </section>
+
+  <!-- 43 · CASE DIVIDER -->
+  <section class="slide" data-menu="★ Case · Scotch Whisky in China" data-mn="Sl. 43">
+    <div></div>
+    <div class="divider">
+      <div class="lo-big" style="font-size:clamp(60px,11vw,150px);-webkit-text-stroke:2px var(--macaroon);">🥃</div>
+      <div>
+        <div class="lo-q">Class Case Study · Group 5</div>
+        <h2>Scotch Whisky in China: A Taste of the Good Life</h2>
+        <p class="ddesc">Diageo's Johnnie Walker vs Pernod-Ricard's Chivas Regal — global brands localizing their message for one of the world's fastest-growing whisky markets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 44 · CASE BACKGROUND -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Case Background</div><h2>The brands, the market, the moves</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="gcol">
+        <div class="panel ac-gold"><h4>The players</h4><p class="note"><strong>Johnnie Walker</strong> (Diageo, agency BBH): "Keep Walking" globally, but localized for China — golfers hitting extreme shots — because <span class="hot">peer &amp; family recognition</span> of achievement matters. <strong>34%</strong> whisky share.</p><p class="note" style="margin-top:8px;"><strong>Chivas Regal</strong> (Pernod-Ricard): leads with <strong>50%</strong> share. Message evolved "This is the Chivas Life" → "Chivas Party Experience" → <em>"Live with Chivalry"</em> (brotherhood, honor, heritage).</p></div>
+        <div class="panel ac-blue"><h4>Local rival</h4><p class="note">Maotai — a clear sorghum spirit from Guizhou — is "the" gift in China, $25 to $1,000+ a bottle. A strictly local brand competing with global ones.</p></div>
+      </div>
+      <div class="panel ac-amber" style="align-self:start;">
+        <h4>Diageo's four China segments</h4>
+        <ul class="clean">
+          <li><b>Guanxi men</b> — status-driven businessmen, 35–45, networking deals</li>
+          <li><b>Strong independent women</b> — 35–45</li>
+          <li><b>Upwardly mobile</b> — 25–35, want to look cutting-edge</li>
+          <li><b>The choice generation</b> — twenties, seeking new experiences</li>
+        </ul>
+        <p class="src" style="margin-top:10px;">WTO entry (2001) cut spirits tariffs 65% → 10%; Scotch exports to China rose from £1.5M (2001) to £80M (2009).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 45 · CASE Q1 -->
+  <section class="slide" data-menu="Case Q1 · Positioning" data-mn="Sl. 45">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Case Question 1</div><h2>Which positioning strategy for Western spirits in China?</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="panel lift ac-gold">
+        <p class="quotebar">A <span class="hot">global brand that embraces local values and follows trends.</span></p>
+        <p class="note" style="margin-top:14px;"><strong>Group 5's answer:</strong> Consumers already know these as global brands — changing that mindset is hard. So keep the global recognition, but adapt it to the current feelings of society. Position as <em>a brand for the modern world.</em></p>
+      </div>
+      <div class="gcol">
+        <div class="panel ac-blue"><h4>Why this fits the chapter</h4><p class="note">It mixes <strong>Global (GCCP)</strong> with <strong>Local (LCCP)</strong> positioning — the HSBC "world's local bank" move. Chinese consumers see global brands as sophisticated and modern, yet still respond to local values.</p></div>
+        <div class="panel ac-amber"><h4>Backed by the case</h4><p class="note">Both brands already do this — localized "Keep Walking" golf ads and the European-heritage "Live with Chivalry" both keep a global identity while speaking to local meaning.</p></div>
+        <p class="hint">→ Run <b style="color:var(--macaroon)">Tool 7 (Positioning Selector)</b> with: known global = yes, audience = cosmopolitan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 46 · CASE Q2 -->
+  <section class="slide" data-menu="Case Q2 · Message Element" data-mn="Sl. 46">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Case Question 2</div><h2>Which cultural value to emphasize in the message?</h2></div><div class="sno"></div></div>
+    <div class="content split stretch">
+      <div class="panel lift ac-gold">
+        <p class="quotebar">Appeal to <span class="hot">masculinity</span> and <span class="hot">long-term orientation.</span></p>
+        <p class="note" style="margin-top:14px;"><strong>Group 5's answer:</strong> Compared with France, these are China's two most prominent cultural values — advertising toward those two traits would yield the best results.</p>
+      </div>
+      <div class="gcol">
+        <div class="panel ac-blue">
+          <h4>The data backs it up — China vs France</h4>
+          <div class="bars" style="margin-top:8px;">
+            <div class="bar"><div class="bl">Masculinity</div><div class="bt"><div class="bf" data-w="66" style="background:var(--china)"></div></div><div class="bv">66 / 43</div></div>
+            <div class="bar"><div class="bl">Long-term orient.</div><div class="bt"><div class="bf" data-w="87" style="background:var(--china)"></div></div><div class="bv">87 / 63</div></div>
+            <div class="bar"><div class="bl">Uncertainty avoid.</div><div class="bt"><div class="bf" data-w="30" style="background:var(--france)"></div></div><div class="bv">30 / 86</div></div>
+          </div>
+          <p class="note" style="margin-top:10px;">High masculinity → winning, prestige, "bigger is better." High long-term orientation → heritage, stability, future generations. China's <strong>low</strong> uncertainty avoidance (30) means proof-heavy ads matter less.</p>
+        </div>
+        <p class="hint">→ Run <b style="color:var(--macaroon)">Tool 6 (Hofstede Explorer)</b> and tap Masculinity &amp; Long-Term Orientation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 47 · CASE SYNTHESIS -->
+  <section class="slide">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Case Synthesis</div><h2>Putting it together — Group 5's recommendation</h2></div><div class="sno"></div></div>
+    <div class="content vcenter">
+      <div class="panel lift ac-gold">
+        <p class="lead">Position as a <span class="hot">modern global brand carrying local meaning</span>, and build the message around <span class="hot">masculine achievement</span> and <span class="hot">long-term heritage</span> — recognized by one's peers and family.</p>
+      </div>
+      <div class="cols-3 stretch" style="display:grid;gap:14px;">
+        <div class="panel ac-amber"><h4>Positioning</h4><p class="note">Global + Local blend — keep the world-class identity, speak to local values and trends.</p></div>
+        <div class="panel ac-blue"><h4>Message values</h4><p class="note">Masculinity (status, winning) + long-term orientation (heritage, legacy).</p></div>
+        <div class="panel ac-gold"><h4>Execution</h4><p class="note">Achievement recognized by the group — peers and family — exactly BBH's localized insight.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 48 · TOOL 9: FLASHCARDS -->
+  <section class="slide" data-menu="Tool · Glossary Flashcards" data-mn="Sl. 48">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Interactive Tool 9 of 9</div><h2>Chapter 15 Glossary Flashcards</h2></div><div class="sno"></div></div>
+    <div class="content vcenter">
+      <div class="tool">
+        <div class="tool-strip"><span class="tag fill">Run it</span><h3>Tap the card to flip · learn every key term</h3><span class="tool-hint" id="fc-counter">Card 1 / 17</span></div>
+        <div class="fc" id="fc-card">
+          <div class="fc-inner">
+            <div class="fc-face fc-front"><span class="fc-hint">Term — tap to reveal</span><div class="fc-term" id="fc-term">—</div></div>
+            <div class="fc-face fc-back"><span class="fc-hint">Definition</span><div class="fc-def" id="fc-def">—</div></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:16px;justify-content:center;">
+          <button class="btn" id="fc-prev">← Previous</button>
+          <button class="btn primary" id="fc-flip">Flip card</button>
+          <button class="btn" id="fc-next">Next →</button>
+          <button class="btn" id="fc-shuffle">Shuffle</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 49 · KEY TAKEAWAYS -->
+  <section class="slide" data-menu="Key Takeaways" data-mn="Sl. 49">
+    <div class="shead"><div class="shead-l"><div class="kicker"><span class="dotk"></span>Strategic Implications</div><h2>What to remember</h2></div><div class="sno"></div></div>
+    <div class="content cols-2 stretch">
+      <div class="panel ac-gold"><h4>One voice, three variables</h4><p class="note">Effective international advertising combines the <strong>message</strong>, the <strong>media</strong>, and the <strong>audience</strong> — coordinated through the GIMC program.</p></div>
+      <div class="panel ac-amber"><h4>Process is the spine</h4><p class="note">Objectives → budget → agency → oversee → assess. Every choice bends to culture, law, infrastructure, and economy.</p></div>
+      <div class="panel ac-blue"><h4>Culture steers the appeal</h4><p class="note">Hofstede's five dimensions guide which appeal and framework to use — but use the scores <em>with caution</em> (the value paradox).</p></div>
+      <div class="panel"><h4>The case lesson</h4><p class="note">Global spirits brands win in China by staying global <em>and</em> local — emphasizing masculine, long-term, peer-recognized achievement.</p></div>
+    </div>
+  </section>
+
+  <!-- 50 · CLOSING -->
+  <section class="slide">
+    <div></div>
+    <div class="title-wrap">
+      <div class="title-eyebrow"><span class="glass-icon">🥃</span><span class="title-rule"></span><span class="tag fill">End of presentation</span></div>
+      <h1 class="title-main" style="font-size:clamp(40px,7vw,98px);">Here's to doing<br><span class="l2">the right thing.</span></h1>
+      <p class="sub">Chapter 15 · Globally Integrated Marketing Communications — covered end to end, with the Scotch Whisky in China case answered. Nine tools, all live in these slides.</p>
+      <div class="meta-grid">
+        <span class="pill k">MKTG 416 · Group 5</span>
+        <span class="pill">Use ← → to revisit any slide</span>
+        <span class="pill">Tap Sections to jump to a tool</span>
+      </div>
+      <p class="src" style="margin-top:8px;">Source material: Baack &amp; Baack, <em>International Marketing</em>, 2nd ed., Ch. 15 &amp; the class case study.</p>
+    </div>
+  </section>
+
+  </div><!-- /slides -->
+
+  <!-- footer controls -->
+  <nav class="controls" aria-label="Presentation controls">
+    <button class="nav-btn" id="prev" aria-label="Previous slide">‹</button>
+    <div class="ctrl-mid">
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="ctrl-row">
+        <span class="hint">← → arrows · Space · Home / End</span>
+        <span class="counter" id="counter">1 / 50</span>
+        <button class="menu-btn" id="menuBtn">Sections</button>
+      </div>
+    </div>
+    <button class="nav-btn" id="next" aria-label="Next slide">›</button>
+  </nav>
+</div><!-- /deck -->
+
+<!-- sections overlay -->
+<div class="overlay" id="overlay">
+  <div class="ov-head">
+    <div><div class="kicker"><span class="dotk"></span>Jump to</div><h2 style="margin-top:8px;">Sections &amp; tools</h2></div>
+    <button class="menu-btn" id="ovClose" style="padding:9px 16px;">Close ✕</button>
+  </div>
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ============ NAVIGATION ============ */
+  const slides=[...document.querySelectorAll(".slide")];
+  const progressBar=document.getElementById("progressBar");
+  const counter=document.getElementById("counter");
+  let current=0;
+  slides.forEach((s,i)=>{ const no=s.querySelector(".sno"); if(no) no.textContent=`${String(i+1).padStart(2,"0")} / ${slides.length}`; });
+  function go(i){
+    current=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,idx)=>s.classList.toggle("active",idx===current));
+    progressBar.style.width=`${((current+1)/slides.length)*100}%`;
+    counter.textContent=`${current+1} / ${slides.length}`;
+    const active=slides[current]; active.scrollTop=0;
+    active.querySelectorAll(".bf[data-w]").forEach(b=>{ b.style.width="0"; setTimeout(()=>b.style.width=b.dataset.w+"%",80); });
+    if(active.querySelector("#hx-canvas")) drawHofstede();
+  }
+  document.getElementById("prev").addEventListener("click",()=>go(current-1));
+  document.getElementById("next").addEventListener("click",()=>go(current+1));
+  document.addEventListener("keydown",e=>{
+    const tag=(e.target.tagName||"").toLowerCase();
+    if(tag==="input"||tag==="textarea"||tag==="select") return;
+    if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(current+1);}
+    if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(current-1);}
+    if(e.key==="Home") go(0);
+    if(e.key==="End") go(slides.length-1);
+    if(e.key==="Escape") overlay.classList.remove("show");
+  });
+
+  /* ===== sections overlay ===== */
+  const overlay=document.getElementById("overlay");
+  const ovGrid=document.getElementById("ovGrid");
+  slides.forEach((s,i)=>{
+    if(s.dataset.menu){
+      const b=document.createElement("button"); b.className="ov-item";
+      b.innerHTML=`<div class="ovk">${s.dataset.mn||("Slide "+(i+1))}</div><div class="ovt">${s.dataset.menu}</div>`;
+      b.addEventListener("click",()=>{ go(i); overlay.classList.remove("show"); });
+      ovGrid.appendChild(b);
+    }
+  });
+  document.getElementById("menuBtn").addEventListener("click",()=>overlay.classList.toggle("show"));
+  document.getElementById("ovClose").addEventListener("click",()=>overlay.classList.remove("show"));
+  overlay.addEventListener("click",e=>{ if(e.target===overlay) overlay.classList.remove("show"); });
+
+  /* ============ TOOL 1 · COMMUNICATION SIMULATOR ============ */
+  (function(){
+    const msg=document.getElementById("cm-msg"), noise=document.getElementById("cm-noise"),
+      noiselbl=document.getElementById("cm-noiselbl"), barrier=document.getElementById("cm-barrier"),
+      send=document.getElementById("cm-send"), out=document.getElementById("cm-out"),
+      bar=document.getElementById("cm-bar"), pct=document.getElementById("cm-pct"),
+      verdict=document.getElementById("cm-verdict"), explain=document.getElementById("cm-explain");
+    const glyphs="#@%×?§¤…".split("");
+    const barriers={
+      none:{pen:0,text:"Clean channel — only the noise slider degrades the message."},
+      lang:{pen:18,text:"Language & slang gap: whole words get lost even with a translator present."},
+      tech:{pen:22,text:"Transmission device failing: characters drop out as the signal breaks up."},
+      ctx:{pen:14,text:"High-context audience: literal words arrive but the meaning doesn't land."},
+      clutter:{pen:16,text:"Ad clutter: your message gets buried among competing commercial shouts."}
+    };
+    function lvl(n){ return n<25?"Low":n<55?"Moderate":n<80?"High":"Severe"; }
+    function corrupt(text,n,btype){
+      let p=n/100, words=text.split(/(\s+)/);
+      if(btype==="lang") words=words.map(w=>(/\S/.test(w)&&Math.random()<p*0.7)?"⟨?⟩":w);
+      if(btype==="clutter"){ const ads=["BUY NOW","SALE","NEW!","50% OFF"]; let r=[]; words.forEach(w=>{ r.push(w); if(/\S/.test(w)&&Math.random()<p*0.5) r.push(" «"+ads[Math.floor(Math.random()*ads.length)]+"» "); }); words=r; }
+      let s=words.join("");
+      let chars=s.split("").map(ch=>{
+        if(ch===" "||ch==="«"||ch==="»") return ch;
+        if(Math.random()<p){
+          if(btype==="tech") return Math.random()<0.55?"":glyphs[Math.floor(Math.random()*glyphs.length)];
+          if(btype==="ctx") return /[aeiouAEIOU]/.test(ch)?"·":ch;
+          return glyphs[Math.floor(Math.random()*glyphs.length)];
+        }
+        return ch;
+      }).join("");
+      return (chars.trim()||"…");
+    }
+    function run(){
+      const btype=barrier.value;
+      const eff=Math.min(100,Number(noise.value)+barriers[btype].pen);
+      const fid=Math.max(0,100-eff);
+      const text=msg.value.trim()||"(empty message)";
+      out.textContent=fid>=98?text:corrupt(text,eff,btype);
+      bar.style.width="0"; setTimeout(()=>bar.style.width=fid+"%",40);
+      pct.textContent=fid+"%"; explain.textContent=barriers[btype].text;
+      let cls,label,dot;
+      if(fid>=80){cls="ok";label="Message received clearly";dot="● clear";}
+      else if(fid>=50){cls="";label="Partly garbled — noise is interfering";dot="● degraded";}
+      else{cls="no";label="Message lost — barriers overwhelmed the channel";dot="● failed";}
+      verdict.className="out "+cls;
+      verdict.innerHTML=`<span class="verdict ${cls==='no'?'no':(cls==='ok'?'ok':'')}">${dot}</span><p class="note" style="margin-top:8px;">${label}. Fidelity ${fid}% — noise and the barrier degraded your idea before the receiver could decode it.</p>`;
+    }
+    noise.addEventListener("input",()=>noiselbl.textContent=lvl(Number(noise.value)));
+    send.addEventListener("click",run);
+    msg.addEventListener("keydown",e=>{ if(e.key==="Enter") run(); });
+    noiselbl.textContent=lvl(Number(noise.value));
+  })();
+
+  /* ============ TOOL 2 · CONTEXT SORTER ============ */
+  (function(){
+    const data=[{n:"China",c:"high"},{n:"Japan",c:"high"},{n:"South Korea",c:"high"},{n:"Saudi Arabia",c:"high"},
+      {n:"Germany",c:"low"},{n:"Switzerland",c:"low"},{n:"United States",c:"low"},{n:"Netherlands",c:"low"}];
+    let pool,high,low,selected;
+    const elPool=document.getElementById("cs-pool"), elHigh=document.getElementById("cs-high"),
+      elLow=document.getElementById("cs-low"), score=document.getElementById("cs-score"), out=document.getElementById("cs-out");
+    function reset(){ pool=data.map(d=>d.n); high=[]; low=[]; selected=null;
+      out.className="out"; out.innerHTML='<p class="note">Click a country to select it, then click a bucket to drop it. Click a placed country to send it back.</p>'; render(); }
+    function chip(name,zone){
+      const b=document.createElement("button"); b.className="chip"+(selected===name?" active":""); b.textContent=name;
+      b.addEventListener("click",e=>{ e.stopPropagation();
+        if(zone==="pool"){ selected=selected===name?null:name; }
+        else { high=high.filter(x=>x!==name); low=low.filter(x=>x!==name); if(!pool.includes(name)) pool.push(name); selected=null; }
+        render();
+      });
+      return b;
+    }
+    function render(){ elPool.innerHTML=""; elHigh.innerHTML=""; elLow.innerHTML="";
+      pool.forEach(n=>elPool.appendChild(chip(n,"pool")));
+      high.forEach(n=>elHigh.appendChild(chip(n,"high")));
+      low.forEach(n=>elLow.appendChild(chip(n,"low")));
+      score.textContent=`Sorted ${high.length+low.length} / 8`; }
+    function drop(zone){ if(!selected) return; pool=pool.filter(x=>x!==selected); (zone==="high"?high:low).push(selected); selected=null; render(); }
+    elHigh.parentElement.addEventListener("click",()=>drop("high"));
+    elLow.parentElement.addEventListener("click",()=>drop("low"));
+    document.getElementById("cs-check").addEventListener("click",()=>{
+      if(high.length+low.length<8){ out.className="out no"; out.innerHTML='<p class="note">Place all 8 countries first.</p>'; return; }
+      let correct=0,wrong=[]; const map={}; data.forEach(d=>map[d.n]=d.c);
+      high.forEach(n=>{ if(map[n]==="high")correct++; else wrong.push(n+" is low-context"); });
+      low.forEach(n=>{ if(map[n]==="low")correct++; else wrong.push(n+" is high-context"); });
+      if(correct===8){ out.className="out ok"; out.innerHTML='<span class="verdict ok">● perfect</span><p class="note" style="margin-top:8px;">All 8 correct. Germany, Switzerland, the U.S. and the direct Dutch are low-context; China, Japan, Korea and Arab cultures are high-context.</p>'; }
+      else{ out.className="out no"; out.innerHTML=`<span class="verdict no">● ${correct}/8 correct</span><p class="note" style="margin-top:8px;">Fix these: ${wrong.join("; ")}.</p>`; }
+    });
+    document.getElementById("cs-reset").addEventListener("click",reset);
+    reset();
+  })();
+
+  /* ============ TOOL 3 · BUDGET BUILDER ============ */
+  (function(){
+    const seg=document.getElementById("bb-seg"), inputs=document.getElementById("bb-inputs"),
+      amount=document.getElementById("bb-amount"), method=document.getElementById("bb-method"), note=document.getElementById("bb-note");
+    let mode="pct";
+    const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+    const layouts={
+      pct:()=>`<div class="field"><label>Annual sales in this market</label><input class="inp" id="bb-sales" type="number" value="20000000"></div><div class="field"><label>Percent of sales for ads</label><input class="inp" id="bb-p" type="number" value="8" step="0.5"></div>`,
+      match:()=>`<div class="field"><label>Key competitor's ad spend here</label><input class="inp" id="bb-comp" type="number" value="1400000"></div><div class="field"><label>Match factor (1.0 = equal, 1.1 = outspend 10%)</label><input class="inp" id="bb-mf" type="number" value="1.0" step="0.05"></div>`,
+      arb:()=>`<div class="field"><label>What leadership believes it can afford</label><input class="inp" id="bb-afford" type="number" value="900000"></div>`,
+      obj:()=>`<div class="field"><label>Objective (drives the cost)</label><select class="sel" id="bb-objsel"><option value="1">Provide information — base cost</option><option value="1.6">Create brand awareness</option><option value="2.4">Increase market share</option></select></div><div class="field"><label>Base cost of one round of tasks</label><input class="inp" id="bb-base" type="number" value="500000"></div>`
+    };
+    const methodText={
+      pct:"Percentage of sales — spends a fixed share of revenue. Easy, but funds ads from yesterday's results.",
+      match:"Match the competition — pegs the budget to a rival. Defensive; ignores your own goals.",
+      arb:"Arbitrary allocation — set by gut or affordability. Fast, but unjustified.",
+      obj:"Objective & task — assigns money to the goal itself. Most rigorous; awareness and market share cost different amounts."
+    };
+    function calc(){
+      let amt=0;
+      if(mode==="pct"){ const s=+document.getElementById("bb-sales").value||0,p=+document.getElementById("bb-p").value||0; amt=s*p/100; note.innerHTML=`<p class="note">${fmt(s)} × ${p}% = the budget. Raising the % grows spend in lockstep with assumed sales.</p>`; }
+      if(mode==="match"){ const c=+document.getElementById("bb-comp").value||0,f=+document.getElementById("bb-mf").value||1; amt=c*f; note.innerHTML=`<p class="note">Competitor ${fmt(c)} × ${f} match factor. Above 1.0 you outspend them; below, you cede share of voice.</p>`; }
+      if(mode==="arb"){ amt=+document.getElementById("bb-afford").value||0; note.innerHTML=`<p class="note">Simply what the firm will commit — no link to sales or goals.</p>`; }
+      if(mode==="obj"){ const m=+document.getElementById("bb-objsel").value||1,b=+document.getElementById("bb-base").value||0; amt=b*m; note.innerHTML=`<p class="note">${fmt(b)} base × ${m} objective multiplier. A market-share push (×2.4) costs far more than just informing (×1.0).</p>`; }
+      amount.textContent=fmt(amt); method.textContent=methodText[mode];
+    }
+    function build(){ inputs.innerHTML=layouts[mode](); inputs.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calc)); calc(); }
+    seg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      seg.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); mode=b.dataset.m; build();
+    }));
+    build();
+  })();
+
+  /* ============ TOOL 4 · CREATIVE BRIEF GENERATOR ============ */
+  (function(){
+    const out=document.getElementById("cb-out");
+    function val(id){ return (document.getElementById("cb-"+id).value||"").trim()||"—"; }
+    function build(){
+      out.className="out ok";
+      out.innerHTML=`<div style="font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--macaroon);text-transform:uppercase;margin-bottom:10px;">Creative Brief · ${val("prod")}</div><div style="display:grid;gap:11px;"><div><span class="flabel">1 · Objective</span><p style="color:var(--cream);margin-top:3px;">${val("obj")}</p></div><div><span class="flabel">2 · Target audience</span><p style="color:var(--cream);margin-top:3px;">${val("aud")}</p></div><div><span class="flabel">3 · Message (one sentence)</span><p style="color:var(--cream);margin-top:3px;font-family:var(--serif);font-style:italic;font-size:18px;">"${val("msg")}"</p></div><div><span class="flabel">4 · Message support</span><p style="color:var(--cream);margin-top:3px;">${val("sup")}</p></div><div><span class="flabel">5 · Constraints</span><p style="color:var(--cream);margin-top:3px;">${val("con")}</p></div></div>`;
+    }
+    document.getElementById("cb-build").addEventListener("click",build);
+    document.getElementById("cb-copy").addEventListener("click",()=>{
+      const txt=`CREATIVE BRIEF — ${val("prod")}\n1. Objective: ${val("obj")}\n2. Target audience: ${val("aud")}\n3. Message: "${val("msg")}"\n4. Message support: ${val("sup")}\n5. Constraints: ${val("con")}`;
+      const b=document.getElementById("cb-copy"); const done=()=>{ const t=b.textContent; b.textContent="Copied ✓"; setTimeout(()=>b.textContent=t,1400); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(done); }
+      else{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); done(); }
+    });
+    build();
+  })();
+
+  /* ============ TOOL 5 · APPEAL PICKER ============ */
+  (function(){
+    const out=document.getElementById("ap-out");
+    const appeals=["fear","humor","sex","music","rationality","emotion","scarcity"];
+    const label={fear:"Fear",humor:"Humor",sex:"Sex / sensuality",music:"Music",rationality:"Rationality",emotion:"Emotion",scarcity:"Scarcity"};
+    const blurb={
+      fear:"a measured fear appeal (social, financial, or health) — kept below the level where viewers turn away.",
+      humor:"humor built on the unexpected — but tested locally, since what counts as 'unexpected' shifts by country.",
+      sex:"a sensual appeal with romantic music and an attractive model — only where it is legally and culturally accepted.",
+      music:"music as the lead element, tuned to local taste so the tune carries the brand.",
+      rationality:"a rational presentation of benefits, facts, and figures — often with a professional endorsement.",
+      emotion:"an emotional appeal — friendship, trust, family bonds, belonging — that ties feeling to the brand.",
+      scarcity:"a scarcity appeal — limited time, limited supply — that creates urgency to act now."
+    };
+    const objW={image:{emotion:2,music:2,sex:1,rationality:1},info:{rationality:3,fear:1},action:{scarcity:3,fear:1},loyalty:{emotion:3,music:1},trial:{humor:2,scarcity:1,emotion:1,rationality:1}};
+    const cultW={ua:{rationality:3,fear:2,humor:-2,sex:-1},short:{scarcity:3,music:1},fem:{emotion:3,fear:-1,sex:-2,scarcity:-1},masc:{rationality:2,fear:1,scarcity:1,emotion:-1},relig:{sex:-5,humor:-2,emotion:1,rationality:1}};
+    const cultNote={ua:"high uncertainty avoidance — audiences want proof, testing, and expert reassurance.",short:"short-term orientation — urgency and immediate gratification drive response.",fem:"a feminine/collectivist culture — warmth, care, and belonging persuade.",masc:"a masculine/individualist culture — winning, status, and 'bigger is better' resonate.",relig:"a religiously conservative market — sexual or irreverent appeals are strongly rejected."};
+    const avoidReason={sex:"sexual appeals are rejected in conservative/feminine markets.",humor:"humor rarely survives translation and clashes with high-anxiety audiences.",fear:"low-anxiety cultures shrug off fear appeals.",scarcity:"long-term, relationship-driven cultures resist pure urgency.",emotion:"highly rational, proof-seeking cultures discount emotion alone.",rationality:"mood-led short-term audiences tune out dry facts.",music:"on its own, music carries too little of a complex claim."};
+    document.getElementById("ap-go").addEventListener("click",()=>{
+      const obj=document.getElementById("ap-obj").value, cult=document.getElementById("ap-cult").value;
+      const score={}; appeals.forEach(a=>score[a]=0);
+      Object.entries(objW[obj]||{}).forEach(([a,v])=>score[a]+=v);
+      Object.entries(cultW[cult]||{}).forEach(([a,v])=>score[a]+=v);
+      let best=appeals[0],worst=appeals[0];
+      appeals.forEach(a=>{ if(score[a]>score[best])best=a; if(score[a]<score[worst])worst=a; });
+      out.className="out ok";
+      out.innerHTML=`<h4>Recommended: ${label[best]}</h4><p style="color:var(--cream);margin-top:4px;">Use ${blurb[best]}</p><p class="note" style="margin-top:10px;">Why: your goal favors this appeal, and you're working in ${cultNote[cult]}</p><p class="note" style="margin-top:8px;color:var(--no);">Be careful with <b>${label[worst]}</b> — ${avoidReason[worst]||"it fits this combination poorly."}</p>`;
+    });
+  })();
+  /* ============ TOOL 6 · HOFSTEDE EXPLORER (canvas) ============ */
+  const hxData=[
+    {k:"PDI",name:"Power Distance",cn:80,fr:68,imp:"Power Distance — China 80 vs France 68. China is steeply hierarchical: lean into status, prestige, and elders advising the young. Authoritative, deferential tones land well."},
+    {k:"IDV",name:"Individualism",cn:20,fr:71,imp:"Individualism — China 20 (highly collectivist) vs France 71. In China, build messages around the group, family, and sharing — not solo 'Just do it' messaging."},
+    {k:"MAS",name:"Masculinity",cn:66,fr:43,imp:"Masculinity — China 66 vs France 43. China is more masculine: emphasize winning, achievement, prestige, 'bigger is better.' This is Group 5's first recommended lever."},
+    {k:"UAI",name:"Uncertainty Avoidance",cn:30,fr:86,imp:"Uncertainty Avoidance — China 30 (very tolerant) vs France 86. Proof-heavy, testimonial, detail-stuffed ads matter LESS in China; France would demand them."},
+    {k:"LTO",name:"Long-Term Orientation",cn:87,fr:63,imp:"Long-Term Orientation — China 87 vs France 63. China is strongly long-term: heritage, stability, legacy, future generations — a perfect fit for a premium spirit. Group 5's second lever."},
+    {k:"IND",name:"Indulgence",cn:24,fr:48,imp:"Indulgence — China 24 vs France 48. China is more restrained: modesty and earned reward resonate more than pure hedonism."}
+  ];
+  const hxState={china:true,france:true};
+  const hxCanvas=document.getElementById("hx-canvas");
+  const hxRead=document.getElementById("hx-read");
+  const hxChinaBtn=document.getElementById("hx-china");
+  const hxFranceBtn=document.getElementById("hx-france");
+  const hxDimsWrap=document.getElementById("hx-dims");
+  let hxActiveDim=null;
+  hxData.forEach((d,i)=>{ const b=document.createElement("button"); b.className="chip sm"; b.textContent=d.name;
+    b.addEventListener("click",()=>{ hxActiveDim=i; hxRead.innerHTML=d.imp.replace(/(China \d+|France \d+|\d+)/g,m=>`<b style="color:var(--macaroon)">${m}</b>`);
+      [...hxDimsWrap.children].forEach((c,ci)=>c.classList.toggle("active",ci===i)); drawHofstede(); });
+    hxDimsWrap.appendChild(b); });
+  hxChinaBtn.addEventListener("click",()=>{ hxState.china=!hxState.china; hxChinaBtn.classList.toggle("active",hxState.china); hxChinaBtn.textContent=hxState.china?"China ✓":"China"; drawHofstede(); });
+  hxFranceBtn.addEventListener("click",()=>{ hxState.france=!hxState.france; hxFranceBtn.classList.toggle("active",hxState.france); hxFranceBtn.textContent=hxState.france?"France ✓":"France"; drawHofstede(); });
+  function drawHofstede(){
+    const dpr=window.devicePixelRatio||1;
+    const W=hxCanvas.clientWidth||700, H=300;
+    hxCanvas.width=W*dpr; hxCanvas.height=H*dpr;
+    const ctx=hxCanvas.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    const padL=38,padR=14,padT=24,padB=54, plotW=W-padL-padR, plotH=H-padT-padB;
+    // gridlines + y labels
+    ctx.font="11px ui-monospace,monospace"; ctx.textAlign="right"; ctx.textBaseline="middle";
+    for(let v=0;v<=100;v+=25){ const y=padT+plotH-(v/100)*plotH;
+      ctx.strokeStyle="rgba(251,246,233,0.10)"; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke();
+      ctx.fillStyle="rgba(205,191,158,0.7)"; ctx.fillText(v,padL-7,y); }
+    const n=hxData.length, groupW=plotW/n;
+    const show=[]; if(hxState.china)show.push("cn"); if(hxState.france)show.push("fr");
+    const colors={cn:"#F9E076",fr:"#82B6D4"};
+    hxData.forEach((d,i)=>{
+      const gx=padL+i*groupW;
+      const bw=Math.min(34,(groupW-16)/Math.max(1,show.length));
+      const totalW=bw*show.length+(show.length-1)*6;
+      let bx=gx+(groupW-totalW)/2;
+      const highlight=(hxActiveDim===i);
+      show.forEach(s=>{
+        const val=d[s], bh=(val/100)*plotH, by=padT+plotH-bh;
+        ctx.fillStyle=colors[s]; ctx.globalAlpha=highlight||hxActiveDim===null?1:0.4;
+        const r=4; ctx.beginPath();
+        ctx.moveTo(bx,by+bh); ctx.lineTo(bx,by+r); ctx.quadraticCurveTo(bx,by,bx+r,by);
+        ctx.lineTo(bx+bw-r,by); ctx.quadraticCurveTo(bx+bw,by,bx+bw,by+r); ctx.lineTo(bx+bw,by+bh); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha=1; ctx.fillStyle="#FBF6E9"; ctx.font="bold 11px ui-monospace,monospace"; ctx.textAlign="center"; ctx.textBaseline="bottom";
+        ctx.fillText(val,bx+bw/2,by-3);
+        bx+=bw+6;
+      });
+      ctx.fillStyle=highlight?"#F9E076":"rgba(205,191,158,0.92)"; ctx.font=(highlight?"bold ":"")+"11px ui-sans-serif,system-ui"; ctx.textAlign="center"; ctx.textBaseline="top";
+      ctx.fillText(d.k,gx+groupW/2,padT+plotH+8);
+    });
+  }
+  window.addEventListener("resize",()=>{ if(slides[current]&&slides[current].querySelector("#hx-canvas")) drawHofstede(); });
+
+  /* ============ TOOL 7 · POSITIONING SELECTOR ============ */
+  (function(){
+    const out=document.getElementById("ps-out");
+    document.getElementById("ps-go").addEventListener("click",()=>{
+      const known=document.getElementById("ps-known").value, aud=document.getElementById("ps-aud").value, origin=document.getElementById("ps-origin").value;
+      let title,desc,caseNote;
+      if(aud==="trad"){ title="Local consumer culture positioning (LCCP)";
+        desc="Use local symbols, norms, and identity. Traditional, ethnocentric buyers respond to a brand that feels homegrown — think 'Buy British' / 'Buy Polish'.";
+        caseNote="For our spirits brands this fits the local rival Maotai far better than imported Scotch."; }
+      else if(origin==="yes"&&aud==="aspire"){ title="Foreign consumer culture positioning (FCCP)";
+        desc="Position the brand as desirably foreign and let country-of-origin carry prestige — French perfume in the U.S., Swiss watches in England.";
+        caseNote="Scotch already leans on its foreign heritage; useful, but it doesn't answer the local-relevance problem in China."; }
+      else if(known==="yes"){ title="Global + Local blend (GCCP × LCCP)";
+        desc="Keep the world-class global identity, but layer in local values and trends — the HSBC 'world's local bank' move. Best when the brand is already recognized as global.";
+        caseNote="★ This is exactly Group 5's answer for Diageo & Pernod-Ricard: stay a known global brand, but adapt to current Chinese values and position as 'a brand for the modern world.'"; }
+      else if(aud==="cosmo"){ title="Global consumer culture positioning (GCCP)";
+        desc="Tie the brand to widely shared global symbols and values for young, cosmopolitan, open consumers — e.g. positioning as a 'time saver.'";
+        caseNote="Right for a new entrant chasing China's cosmopolitan 'choice generation.'"; }
+      else { title="Global consumer culture positioning (GCCP)";
+        desc="Default to a global identity built on universally recognized symbols and values.";
+        caseNote="A safe starting point before localizing the message."; }
+      out.className="out ok";
+      out.innerHTML=`<h4>${title}</h4><p style="color:var(--cream);margin-top:4px;">${desc}</p><p class="note" style="margin-top:10px;">${caseNote}</p>`;
+    });
+  })();
+
+  /* ============ TOOL 8 · FRAMEWORK MATCHER ============ */
+  (function(){
+    const rows=[
+      {c:"High power distance, B2B — experts give the product credibility",a:"Authoritative"},
+      {c:"Collectivist & feminine culture — friends, family and rituals persuade",a:"Slice-of-life"},
+      {c:"Low-context culture that wants straight, spelled-out facts",a:"Informative"},
+      {c:"Short-term orientation — escape, romance, self-indulgence",a:"Fantasy"},
+      {c:"High-context culture — show the benefit visually, few words",a:"Demonstration"}
+    ];
+    const opts=["Authoritative","Slice-of-life","Informative","Fantasy","Demonstration"];
+    const wrap=document.getElementById("fm-rows"), score=document.getElementById("fm-score"), out=document.getElementById("fm-out");
+    function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    function render(){
+      wrap.innerHTML="";
+      const o=shuffle(opts);
+      rows.forEach((r,i)=>{
+        const row=document.createElement("div"); row.className="panel"; row.style.padding="12px 14px";
+        row.style.display="grid"; row.style.gridTemplateColumns="1fr auto"; row.style.gap="12px"; row.style.alignItems="center";
+        let sel=`<select class="sel" data-i="${i}" style="min-width:170px;"><option value="">— choose —</option>`;
+        o.forEach(op=>sel+=`<option>${op}</option>`); sel+="</select>";
+        row.innerHTML=`<span class="note" style="color:var(--cream);">${r.c}</span>${sel}`;
+        wrap.appendChild(row);
+      });
+      out.className="out"; out.innerHTML='<p class="note">For each culture on the left, pick the framework the chapter pairs it with, then check.</p>';
+      score.textContent="0 / 5 correct";
+    }
+    document.getElementById("fm-check").addEventListener("click",()=>{
+      const sels=[...wrap.querySelectorAll("select")]; let correct=0;
+      sels.forEach((s,i)=>{ const ok=s.value===rows[i].a; s.parentElement.style.borderColor=s.value?(ok?"var(--ok)":"var(--no)"):"var(--line)"; if(ok)correct++; });
+      score.textContent=`${correct} / 5 correct`;
+      if(correct===5){ out.className="out ok"; out.innerHTML='<span class="verdict ok">● all correct</span><p class="note" style="margin-top:8px;">You matched every framework to its cultural home — exactly how the chapter pairs them.</p>'; }
+      else{ out.className="out no"; out.innerHTML=`<span class="verdict no">● ${correct}/5</span><p class="note" style="margin-top:8px;">Green rows are right, red are wrong. Re-read Tables 15.13 and the executional-frameworks slides, then try again.</p>`; }
+    });
+    document.getElementById("fm-reset").addEventListener("click",render);
+    render();
+  })();
+
+  /* ============ TOOL 9 · FLASHCARDS ============ */
+  (function(){
+    let cards=[
+      {t:"Globally integrated marketing communications",d:"A carefully designed combination of all communications with a company's internal and external publics — one clear, consistent voice."},
+      {t:"Promotions mix",d:"A company's combination of advertising, personal selling, sales promotion, and public relations efforts."},
+      {t:"Communication",d:"The process of sending, receiving, and interpreting information."},
+      {t:"Low-context cultures",d:"Cultures that value words highly; meaning lives in the words themselves (Germany, Switzerland, the U.S.)."},
+      {t:"High-context cultures",d:"Cultures that rely on symbols and less-explicit codes; meaning lives in nonverbal cues and context (many Asian cultures)."},
+      {t:"Clutter",d:"The abundance of marketing messages consumers routinely encounter — about 600 a day in a developed nation."},
+      {t:"Advertising management",d:"The process of developing and overseeing a company's advertising program."},
+      {t:"Message strategy",d:"The primary tactic or approach used to deliver the key idea in an advertisement."},
+      {t:"Cognitive message strategies",d:"Messages that present rational arguments or pieces of information to consumers."},
+      {t:"Affective message strategies",d:"Messages that invoke feelings or emotions and match them with a product, service, or company."},
+      {t:"Conative message strategies",d:"Messages designed to lead directly to a consumer response, such as a store visit or purchase."},
+      {t:"Executional framework",d:"The manner in which an advertising appeal and message strategy are delivered."},
+      {t:"Announcements",d:"Advertising presentations of facts without the use of people."},
+      {t:"Association transfers",d:"A format in which a product is combined with another object, person, situation, or environment."},
+      {t:"Lesson",d:"A presentation that applies facts and arguments to the audience in the form of a lecture."},
+      {t:"Comparative advertising",d:"Product comparisons where two items are shown in use side by side — banned in several countries."},
+      {t:"Imagination",d:"A format using cartoon or other visual techniques to make unrealistic, make-believe presentations."}
+    ];
+    const total=cards.length; let idx=0;
+    const card=document.getElementById("fc-card"), term=document.getElementById("fc-term"),
+      def=document.getElementById("fc-def"), cnt=document.getElementById("fc-counter");
+    function show(){ card.classList.remove("flip"); term.textContent=cards[idx].t; def.textContent=cards[idx].d; cnt.textContent=`Card ${idx+1} / ${total}`; }
+    function shuffle(){ for(let i=cards.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [cards[i],cards[j]]=[cards[j],cards[i]]; } idx=0; show(); }
+    card.addEventListener("click",()=>card.classList.toggle("flip"));
+    document.getElementById("fc-flip").addEventListener("click",e=>{ e.stopPropagation(); card.classList.toggle("flip"); });
+    document.getElementById("fc-next").addEventListener("click",()=>{ idx=(idx+1)%total; show(); });
+    document.getElementById("fc-prev").addEventListener("click",()=>{ idx=(idx-1+total)%total; show(); });
+    document.getElementById("fc-shuffle").addEventListener("click",shuffle);
+    show();
+  })();
+
+  /* ============ INIT ============ */
+  drawHofstede();
+  go(0);
+})();
+</script>
+</body>
+</html>
